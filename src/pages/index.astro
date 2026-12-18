@@ -3,36 +3,46 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Mark from '../components/Mark.astro';
 import Card from '../components/Card.astro';
-import WarTracker from '../components/WarTracker.astro';
 import { RUBRICS, RUBRIC_KEYS, url, ruDate } from '../rubrics';
+import { ATTACKS } from '../data/war';
 const posts = (await getCollection('posts', p => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
-const top = posts.find(p => p.data.rubric === 'razbor') ?? posts[0];
-const cifra = posts.find(p => p.data.rubric === 'cifra');
+const lead = posts.find(p => p.data.rubric === 'razbor') ?? posts[0];
 const check = posts.find(p => p.data.rubric === 'proverka');
+const cifra = posts.find(p => p.data.rubric === 'cifra');
 const live = new Set(posts.map(p => p.data.rubric)); live.add('voyna');
-const feed = posts.filter(p => p !== top);
+const y26 = ATTACKS.filter(a => a.d.endsWith('2026')).length;
+const nev26 = ATTACKS.filter(a => a.d.endsWith('2026') && a.where === 'Невинномысск').length;
+const today = new Date().toLocaleDateString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long' });
 ---
-<Base title="Изнанка" description="Независимые разборы о Ставропольском крае: экономика, цены, ЖКХ, война. Только проверенные цифры, у каждой есть источник.">
+<Base title="Изнанка" description="Независимое издание о Ставропольском крае: экономика, цены, ЖКХ, бюджет. Проверяем заявления чиновников. У каждой цифры есть источник.">
 <div class="wrap">
-<section class="hero"><div><div class="kick">{top.data.kicker}</div><h1><a href={url(top)}>{top.data.title}</a></h1>
-<p class="lede">{top.data.description}</p><p class="meta"><b>Редакция Изнанки</b> · {ruDate(top.data.date)}</p><a class="btn" href={url(top)}>Читать разбор →</a></div>
-{top.data.figs && <div class="panel"><div class="kick">Край против России · 2026</div>{top.data.figs.map(f => <div class="prow"><span class="pn">{f.n}</span><span class="pl">{f.l}{f.r && <small>{f.r}</small>}</span></div>)}</div>}</section>
+<section class="mast">
+  <div><h1>Ставрополье<br/>без пропаганды</h1><p>Независимое издание о крае. Разбираем экономику, цены и бюджет, проверяем заявления чиновников. У каждой цифры есть источник.</p></div>
+  <div class="mdate">{today}</div>
+</section>
 
-{cifra ? <a class="ticker" href={url(cifra)}><span class="kick">Цифра недели</span><span class="n">{cifra.data.cover}</span><p>{cifra.data.title}</p><span class="go">→</span></a>
- : top.data.fact && <div class="ticker"><span class="kick">Цифра</span><span class="n">{top.data.fact.n}</span><p>{top.data.fact.t}</p></div>}
+<div class="sec"><h2>Главное</h2></div>
+<section class="front">
+  <a class="lead" href={url(lead)}>
+    <div class="lcover"><span class="kick">{RUBRICS[lead.data.rubric].name}</span><b>{lead.data.cover}</b>{lead.data.figs && <em>{lead.data.figs[0].l} · {lead.data.figs[0].r}</em>}</div>
+    <div class="lbody"><h3>{lead.data.title}</h3><p>{lead.data.description}</p><span class="meta">{ruDate(lead.data.date)} · Читать →</span></div>
+  </a>
+  <div class="side">
+    {check && <a class={`scheck ${check.data.verdict?.tone ?? 'red'}`} href={url(check)}><span class="kick">Проверка</span><p>«{check.data.verdict?.claim}»</p><div class="sv"><small>Вердикт</small><b>{check.data.verdict?.v}</b></div></a>}
+    {cifra ? <a class="sfig" href={url(cifra)}><span class="kick">Цифра недели</span><b>{cifra.data.cover}</b><p>{cifra.data.title}</p></a>
+      : lead.data.fact && <a class="sfig" href={url(lead)}><span class="kick">Цифра недели</span><b>{lead.data.fact.n}</b><p>{lead.data.fact.t}</p></a>}
+  </div>
+</section>
 
-{check && <a class={`hcheck ${check.data.verdict?.tone ?? 'red'}`} href={url(check)}><div><div class="kick">Проверка</div><p class="cl">«{check.data.verdict?.claim}»</p><small>{check.data.verdict?.who}</small></div><div class="hv"><span class="kick">Вердикт</span><b>{check.data.verdict?.v}</b><em>Разбор проверки →</em></div></a>}
+<a class="wstrip" href="/voyna/"><span class="kick">Война и край</span><span class="wn">{ATTACKS.length}</span><span class="wt">атак беспилотников на край с 2024 года · {nev26} из {y26} в 2026-м — на Невинномысск</span><span class="go">Хроника →</span></a>
 
-<div class="sec"><h2>Война и край</h2><a class="kick" href="/voyna/">Вся хроника →</a></div>
-<WarTracker full={false} />
-
-{feed.length > 0 && <><div class="sec" style="margin-top:64px"><h2>Свежее</h2></div><div class="grid">{feed.map(p => <Card p={p} />)}</div></>}
+{posts.length > 1 && <><div class="sec" style="margin-top:56px"><h2>Все материалы</h2></div><div class="grid">{posts.map(p => <Card p={p} />)}</div></>}
 
 <div class="sec" style="margin-top:64px"><h2>Рубрики</h2></div>
 <div class="rubs">{RUBRIC_KEYS.map(k => live.has(k)
   ? <a class="rub" href={`/${RUBRICS[k].path}/`}><b>{RUBRICS[k].name}</b><span>{RUBRICS[k].desc}</span></a>
   : <div class="rub soon"><b>{RUBRICS[k].name}</b><span>{RUBRICS[k].desc}</span><em>Скоро</em></div>)}</div>
 
-<section class="about"><Mark size={96} /><div><h2>Что такое Изнанка</h2><p>Независимое издание о Ставропольском крае. Экономика, цены, ЖКХ и война: что происходит на самом деле и почему. Каждая цифра здесь из первоисточника, ссылка стоит прямо в тексте. Заявления чиновников мы проверяем, а не пересказываем.</p></div></section>
+<section class="about"><Mark size={96} /><div><h2>Что такое Изнанка</h2><p>Независимое издание о Ставропольском крае. Экономика, цены, ЖКХ и бюджет: что происходит на самом деле и почему. Каждая цифра здесь из первоисточника, ссылка стоит прямо в тексте. Заявления чиновников мы проверяем, а не пересказываем.</p></div></section>
 </div>
 </Base>

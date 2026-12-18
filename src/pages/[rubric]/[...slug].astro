@@ -12,7 +12,7 @@ const d = post.data;
 const r = RUBRICS[d.rubric];
 const mins = Math.max(1, Math.round((post.body ?? '').split(/\s+/).length / 180));
 ---
-<Base title={d.title} description={d.description} type="article" article={{ date: d.date.toISOString() }} progress>
+<Base title={d.title} description={d.description} image={`/og/${post.id}.png`} type="article" article={{ date: d.date.toISOString() }} progress>
 <article>
 <div class="col ahead"><a class="kick" href={`/${r.path}/`}>{d.kicker}</a><h1>{d.title}</h1><p class="lede">{d.description}</p>
 <div class="by"><span><b>Редакция Изнанки</b> · <time datetime={d.date.toISOString()}>{ruDate(d.date)}</time> · {mins} мин чтения</span></div>

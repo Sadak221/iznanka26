@@ -5,10 +5,11 @@ import { getCollection } from 'astro:content';
 import { RUBRICS } from '../rubrics';
 const live = new Set((await getCollection('posts', p => !p.data.draft)).map(p => p.data.rubric)); live.add('voyna');
 const nav = (['razbor','proverka','cifra','voyna','ceny','puls','nedelya'] as const).filter(k => live.has(k)).map(k => RUBRICS[k]);
-const { title, description, type = 'website', article, progress = false } = Astro.props;
+const { title, description, type = 'website', article, progress = false, image } = Astro.props;
+const path = Astro.url.pathname;
+const ogImg = new URL(image ?? (path.startsWith('/voyna/') && path.split('/').filter(Boolean).length === 1 ? '/og/voyna.png' : '/og/default.png'), Astro.site).href;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const full = title === 'Изнанка' ? 'Изнанка — Ставрополье без пропаганды' : `${title} — Изнанка`;
-const path = Astro.url.pathname;
 ---
 <!doctype html>
 <html lang="ru">
@@ -29,6 +30,10 @@ const path = Astro.url.pathname;
 <meta property="og:url" content={canonical} />
 <meta property="og:locale" content="ru_RU" />
 <meta name="twitter:card" content="summary_large_image" />
+<meta property="og:image" content={ogImg} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:image" content={ogImg} />
 {article && <script type="application/ld+json" set:html={JSON.stringify({"@context":"https://schema.org","@type":"NewsArticle",headline:title,description,datePublished:article.date,dateModified:article.date,author:{"@type":"Organization",name:"Изнанка"},publisher:{"@type":"Organization",name:"Изнанка",logo:{"@type":"ImageObject",url:new URL('/favicon.svg',Astro.site).href}},mainEntityOfPage:canonical,inLanguage:"ru"})} />}
 </head>
 <body>
