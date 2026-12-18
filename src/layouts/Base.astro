@@ -1,0 +1,41 @@
+---
+import '../styles/global.css';
+import Mark from '../components/Mark.astro';
+const { title, description, type = 'website', article, progress = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const full = title === 'Изнанка' ? 'Изнанка — Ставрополье без пропаганды' : `${title} — Изнанка`;
+const path = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>{full}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="alternate" type="application/rss+xml" title="Изнанка" href="/rss.xml" />
+<link rel="preload" href="/fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin />
+<meta name="theme-color" content="#0e1116" />
+<meta property="og:site_name" content="Изнанка" />
+<meta property="og:type" content={type} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:locale" content="ru_RU" />
+<meta name="twitter:card" content="summary_large_image" />
+{article && <script type="application/ld+json" set:html={JSON.stringify({"@context":"https://schema.org","@type":"NewsArticle",headline:title,description,datePublished:article.date,dateModified:article.date,author:{"@type":"Organization",name:"Изнанка"},publisher:{"@type":"Organization",name:"Изнанка",logo:{"@type":"ImageObject",url:new URL('/favicon.svg',Astro.site).href}},mainEntityOfPage:canonical,inLanguage:"ru"})} />}
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/"><Mark />ИЗНАНКА</a>
+<nav class="menu">
+<a href="/razbory/" class={path.startsWith('/razbory') ? 'on' : ''}>Разборы</a>
+<a href="/rss.xml">RSS</a>
+</nav></div>{progress && <div class="prog" id="prog"></div>}</header>
+<main><slot /></main>
+<footer><div class="wrap"><span>© Изнанка, {new Date().getFullYear()} · Ставрополье без пропаганды. У каждой цифры есть источник.</span><span class="links"><a href="/razbory/">Разборы</a><a href="/rss.xml">RSS</a></span></div></footer>
+{progress && <script is:inline>const p=document.getElementById('prog');addEventListener('scroll',()=>{const h=document.documentElement;p.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});</script>}
+</body>
+</html>

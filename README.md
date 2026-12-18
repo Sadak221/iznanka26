@@ -1,0 +1,7 @@
+# Изнанка
+
+Сайт iznanka26.com. Astro, GitHub Pages.
+
+- Статьи: `src/content/posts/*.md`. Черновик: `draft: true` во frontmatter.
+- Графики: HTML-блоки `<figure class="chart">` прямо в markdown (см. первую статью).
+- После каждого пуша в `main` сайт собирается и отправляет страницы в Яндекс и Bing через IndexNow.

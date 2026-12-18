@@ -1,0 +1,19 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Mark from '../components/Mark.astro';
+const posts = (await getCollection('posts', p => !p.data.draft)).sort((a,b)=>+b.data.date-+a.data.date);
+const top = posts[0];
+const date = top.data.date.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }).replace(' г.','');
+---
+<Base title="Изнанка" description="Независимые разборы о Ставропольском крае: экономика, цены, ЖКХ, война. Только проверенные цифры, у каждой есть источник.">
+<div class="wrap">
+<section class="hero"><div><div class="kick">{top.data.kicker}</div><h1><a href={`/razbory/${top.id}/`}>{top.data.title}</a></h1>
+<p class="lede">{top.data.description}</p><p class="meta"><b>Редакция Изнанки</b> · {date}</p><a class="btn" href={`/razbory/${top.id}/`}>Читать разбор →</a></div>
+{top.data.figs && <div class="panel"><div class="kick">Край против России · 2026</div>{top.data.figs.map(f => <div class="prow"><span class="pn">{f.n}</span><span class="pl">{f.l}{f.r && <small>{f.r}</small>}</span></div>)}</div>}</section>
+{top.data.fact && <div class="ticker"><span class="kick">Цифра</span><span class="n">{top.data.fact.n}</span><p>{top.data.fact.t}</p></div>}
+<div class="sec"><h2>Разборы</h2><a class="kick" href="/razbory/">Все материалы →</a></div>
+<div class="grid">{posts.map(p => <a class="card" href={`/razbory/${p.id}/`}><div class="img">{p.data.cover}</div><div class="t"><div class="kick">{p.data.kicker}</div><h3>{p.data.title}</h3><p>{p.data.description}</p></div></a>)}</div>
+<section class="about"><Mark size={96} /><div><h2>Что такое Изнанка</h2><p>Разборы о Ставропольском крае без пропаганды. Экономика, цены, ЖКХ и война: что происходит на самом деле и почему. Каждая цифра здесь из первоисточника, ссылка стоит прямо в тексте.</p></div></section>
+</div>
+</Base>

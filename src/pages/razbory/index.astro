@@ -1,0 +1,9 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+const posts = (await getCollection('posts', p => !p.data.draft)).sort((a,b)=>+b.data.date-+a.data.date);
+---
+<Base title="Разборы" description="Все разборы Изнанки: экономика, ЖКХ, война и жизнь Ставропольского края в цифрах и фактах.">
+<div class="wrap" style="padding-top:56px"><div class="sec"><h2>Все разборы</h2></div>
+<div class="grid">{posts.map(p => <a class="card" href={`/razbory/${p.id}/`}><div class="img">{p.data.cover}</div><div class="t"><div class="kick">{p.data.kicker}</div><h3>{p.data.title}</h3><p>{p.data.description}</p></div></a>)}</div></div>
+</Base>
