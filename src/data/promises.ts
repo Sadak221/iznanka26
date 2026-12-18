@@ -216,7 +216,17 @@ export const PROMISES: PromiseItem[] = [
     note: 'Центра, который обещали в 2022 году, к сроку нет: о его открытии не сообщалось. Вместо него появились частные проекты. В 2024 году при аграрном университете запустили кластер по семенам сахарной свёклы с компанией «СоюзСемСвекла». В июле 2025 года неназванный инвестор объявил о семеноводческом центре в Кочубеевском округе на 5–15 млрд рублей, срок ввода не назван.',
     src: [['«Победа26»', 'https://pobeda26.ru/news/agronomy/2022-12-01/tsentr-po-sozdaniyu-semyan-otechestvennoy-selektsii-organizuyut-na-stavropolie-243235']],
     proof: [['«Эксперт Юг», 2024', 'https://expertsouth.ru/articles/sem-khozyaystv-i-odin-selektsioner-kak-bystro-na-stavropole-smogut-zamestit-zarubezhnye-semena-sakha/'], ['Ведомости, 03.07.2025', 'https://www.vedomosti.ru/strana/north_caucasian/news/2025/07/03/1121992-investor-postroit']],
-    ground: { text: 'Сам губернатор в 2024 году признал, что только 10% семян сахарной свёклы в крае российской селекции. Эксперт ИКАР Евгений Иванов оценил срок создания своих гибридов в 8–15 лет.', links: [['«Эксперт Юг»', 'https://expertsouth.ru/articles/sem-khozyaystv-i-odin-selektsioner-kak-bystro-na-stavropole-smogut-zamestit-zarubezhnye-semena-sakha/']] },
+    ground: { text: 'По данным самого правительства края, в 2026 году российскими были 100% семян озимых, 65,6% подсолнечника, 29,3% кукурузы и только 14,4% сахарной свёклы. То есть семена кукурузы и свёклы, ради которых обещали центр, край по-прежнему в основном покупает за рубежом. В сентябре 2025 года губернатор всё равно заявил: «Ставрополье становится крупным семеноводческим центром».', links: [['Правительство края через ФНТП, 23.09.2026', 'https://fntp-mcx.ru/news/202609/stavropole-prodolzhaet-naraschivat-dolyu-rossiyskikh-semyan'], ['Прямая линия, 12.09.2025', 'https://petrovskiy26.ru/news/agronomy/2025-09-12/stavropolie-stanovitsya-krupnym-semenovodcheskim-tsentrom-gubernator-337506']] },
+  },
+  {
+    id: 'semena-svekla', topic: 'Экономика',
+    title: 'Удвоить долю российских семян сахарной свёклы',
+    said: '11.03.2026', where: 'Министр сельского хозяйства края Константин Ишков',
+    quote: 'В 2026 году доля отечественных семян сахарной свёклы вырастет вдвое: с 9% до 17–20%.',
+    deadline: '2026', status: 'failed',
+    note: 'Итог сева 2026 года по данным правительства края: 14,4% вместо обещанных 17–20%. Рост в полтора раза, а не вдвое.',
+    src: [['ФНТП, 11.03.2026', 'https://fntp-mcx.ru/news/202603/stavropole-udvoit-dolyu-otechestvennykh-semyan-sakharnoy-svekly-v-2026-godu']],
+    proof: [['ФНТП, 23.09.2026', 'https://fntp-mcx.ru/news/202609/stavropole-prodolzhaet-naraschivat-dolyu-rossiyskikh-semyan']],
   },
   {
     id: 'traktory', topic: 'Экономика',
