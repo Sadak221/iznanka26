@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Mark from '../components/Mark.astro';
 import Card from '../components/Card.astro';
+import Fall from '../components/Fall.astro';
 import { RUBRICS, RUBRIC_KEYS, url, ruDate } from '../rubrics';
 import { ATTACKS } from '../data/war';
 const posts = (await getCollection('posts', p => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
@@ -24,11 +25,11 @@ const today = new Date().toLocaleDateString('ru-RU', { weekday: 'long', day: 'nu
 <div class="sec"><h2>Главное</h2></div>
 <section class="front">
   <a class="lead" href={url(lead)}>
-    <div class="lcover"><span class="kick">{RUBRICS[lead.data.rubric].name}</span><b>{lead.data.cover}</b>{lead.data.figs && <em>{lead.data.figs[0].l} · {lead.data.figs[0].r}</em>}</div>
+    <div class="lcover">{/^[−-]/.test(lead.data.cover ?? '') && <Fall cls="big" />}<span class="kick">{RUBRICS[lead.data.rubric].name}</span><b>{lead.data.cover}</b>{lead.data.figs && <em>{lead.data.figs[0].l} · {lead.data.figs[0].r}</em>}</div>
     <div class="lbody"><h3>{lead.data.title}</h3><p>{lead.data.description}</p><span class="meta">{ruDate(lead.data.date)} · Читать →</span></div>
   </a>
   <div class="side">
-    {check && <a class={`scheck ${check.data.verdict?.tone ?? 'red'}`} href={url(check)}><span class="kick">Проверка</span><p>«{check.data.verdict?.claim}»</p><div class="sv"><small>Вердикт</small><b>{check.data.verdict?.v}</b></div></a>}
+    {check && <a class={`scheck ${check.data.verdict?.tone ?? 'red'}`} href={url(check)}><span class="kick">Проверка</span><p>«{check.data.verdict?.claim}»</p><small class="who">{check.data.verdict?.who.split('.')[0]}</small><div class="sv"><small>Вердикт</small><b>{check.data.verdict?.v}</b></div></a>}
     {cifra ? <a class="sfig" href={url(cifra)}><span class="kick">Цифра недели</span><b>{cifra.data.cover}</b><p>{cifra.data.title}</p></a>
       : lead.data.fact && <a class="sfig" href={url(lead)}><span class="kick">Цифра недели</span><b>{lead.data.fact.n}</b><p>{lead.data.fact.t}</p></a>}
   </div>

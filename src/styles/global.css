@@ -182,3 +182,9 @@ a.rub:hover{border-color:rgba(54,226,180,.4)}
 .wstrip .go{font-family:U;font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--mint)}
 @media(max-width:860px){.front{grid-template-columns:1fr}.mast{flex-direction:column;align-items:start;padding-top:36px}}
 .front .kick,.wstrip .kick{font-size:15px;letter-spacing:.16em}
+.card .img{position:relative;overflow:hidden}.card .img span{position:relative}.card .img .neg{color:var(--red)}
+.fall{position:absolute;left:0;right:0;bottom:0;width:100%;height:78%;pointer-events:none}
+.lcover .fall.big{height:70%;opacity:.9}.lcover>*{position:relative}.lcover .fall{position:absolute}
+.scheck .who{display:block;margin:-6px 0 16px;font-size:14px;line-height:1.45;color:var(--muted)}
+.lcover .fall.big{left:auto;right:0;width:52%;height:72%;bottom:0}
+.lcover .fall.big{left:0;right:0;width:100%;height:50%;opacity:.6}
