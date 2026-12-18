@@ -4,6 +4,8 @@ const { cls = '' } = Astro.props;
 ---
 <svg class={`fall ${cls}`} viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true">
   <line x1="0" y1="34" x2="300" y2="34" stroke="#8b95a5" stroke-width="2" stroke-dasharray="7 7" vector-effect="non-scaling-stroke" opacity=".55"/>
+  <polyline points="0,8 60,14 110,10 170,30 230,36 300,58" fill="none" stroke="#ff6b6b" stroke-opacity=".35" stroke-width="2" vector-effect="non-scaling-stroke"/>
+  <polyline points="0,62 70,58 120,80 190,86 240,104 300,118" fill="none" stroke="#ff6b6b" stroke-opacity=".3" stroke-width="2" vector-effect="non-scaling-stroke"/>
   <polyline points="0,40 50,30 100,44 150,62 200,70 250,92 300,110" fill="none" stroke="#ff6b6b" stroke-width="3.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
   <polyline points="0,40 50,30 100,44 150,62 200,70 250,92 300,110 300,120 0,120" fill="url(#fg)" stroke="none"/>
   <defs><linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6b6b" stop-opacity=".22"/><stop offset="1" stop-color="#ff6b6b" stop-opacity="0"/></linearGradient></defs>

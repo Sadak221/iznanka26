@@ -225,3 +225,8 @@ a.rub:hover{border-color:rgba(54,226,180,.4)}
 .pt-ground{margin-top:14px;padding:12px 14px;border-radius:12px;background:rgba(255,107,107,.07);border:1px solid rgba(255,107,107,.22)}
 .pt-ground span{font-family:U;font-size:10.5px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--red)}
 .pt-ground p{margin:6px 0 0;font-size:14px;line-height:1.5;color:var(--ink)}.pt-ground a{color:var(--mint)}
+.scat{position:absolute;inset:0;pointer-events:none}.scat i{position:absolute;font-style:normal;font-family:U;font-weight:800;color:rgba(255,107,107,.28)}
+.scat .s0{right:8%;top:14%;font-size:44px}.scat .s1{right:30%;top:58%;font-size:34px}.scat .s2{right:6%;top:62%;font-size:54px}.scat .s3{left:52%;top:30%;font-size:28px}
+.lcover b{margin-top:40px}
+.scat i{color:rgba(255,107,107,.24)}
+.scat .s0{right:5%;top:9%;font-size:40px}.scat .s1{right:4%;top:auto;bottom:8%;font-size:30px}.scat .s2{left:46%;top:8%;right:auto;font-size:26px}.scat .s3{display:none}
