@@ -1,0 +1,6 @@
+---
+import { RUBRICS, url } from '../rubrics';
+const { p } = Astro.props;
+const r = RUBRICS[p.data.rubric];
+---
+<a class={`card r-${p.data.rubric}`} href={url(p)}><div class="img">{p.data.verdict ? <span class={`vd ${p.data.verdict.tone}`}>{p.data.verdict.v}</span> : p.data.cover}</div><div class="t"><div class="kick">{r.short}</div><h3>{p.data.title}</h3><p>{p.data.description}</p></div></a>

@@ -1,0 +1,19 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Card from '../../components/Card.astro';
+import WarTracker from '../../components/WarTracker.astro';
+import { RUBRICS, RUBRIC_KEYS } from '../../rubrics';
+export async function getStaticPaths() {
+  const all = await getCollection('posts', p => !p.data.draft);
+  return RUBRIC_KEYS.filter(k => k === 'voyna' || all.some(p => p.data.rubric === k)).map(k => ({ params: { rubric: RUBRICS[k].path }, props: { k } }));
+}
+const { k } = Astro.props;
+const r = RUBRICS[k];
+const posts = (await getCollection('posts', p => !p.data.draft && p.data.rubric === k)).sort((a, b) => +b.data.date - +a.data.date);
+---
+<Base title={r.name} description={r.desc}>
+<div class="wrap rhead"><div class="kick">Рубрика</div><h1>{r.name}</h1><p class="lede">{r.desc}</p></div>
+{k === 'voyna' && <div class="wrap"><WarTracker /></div>}
+{posts.length > 0 && <div class="wrap"><div class="sec"><h2>Материалы</h2></div><div class="grid">{posts.map(p => <Card p={p} />)}</div></div>}
+</Base>

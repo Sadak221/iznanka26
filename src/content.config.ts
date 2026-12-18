@@ -7,10 +7,12 @@ const posts = defineCollection({
     description: z.string(),
     date: z.coerce.date(),
     kicker: z.string(),
+    rubric: z.enum(['razbor', 'proverka', 'cifra', 'voyna', 'ceny', 'puls', 'nedelya']).default('razbor'),
     draft: z.boolean().default(false),
     cover: z.string().optional(),
     figs: z.array(z.object({ n: z.string(), l: z.string(), r: z.string().optional() })).optional(),
     fact: z.object({ n: z.string(), t: z.string() }).optional(),
+    verdict: z.object({ v: z.string(), tone: z.enum(['red', 'amber', 'mint']).default('red'), claim: z.string(), who: z.string() }).optional(),
   }),
 });
 export const collections = { posts };

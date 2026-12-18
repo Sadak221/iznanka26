@@ -1,6 +1,10 @@
 ---
 import '../styles/global.css';
 import Mark from '../components/Mark.astro';
+import { getCollection } from 'astro:content';
+import { RUBRICS } from '../rubrics';
+const live = new Set((await getCollection('posts', p => !p.data.draft)).map(p => p.data.rubric)); live.add('voyna');
+const nav = (['razbor','proverka','cifra','voyna','ceny','puls','nedelya'] as const).filter(k => live.has(k)).map(k => RUBRICS[k]);
 const { title, description, type = 'website', article, progress = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const full = title === 'Изнанка' ? 'Изнанка — Ставрополье без пропаганды' : `${title} — Изнанка`;
@@ -31,11 +35,10 @@ const path = Astro.url.pathname;
 <header class="top"><div class="wrap">
 <a class="logo" href="/"><Mark />ИЗНАНКА</a>
 <nav class="menu">
-<a href="/razbory/" class={path.startsWith('/razbory') ? 'on' : ''}>Разборы</a>
-<a href="/rss.xml">RSS</a>
+{nav.map(r => <a href={`/${r.path}/`} class={path.startsWith(`/${r.path}/`) ? 'on' : ''}>{r.name}</a>)}
 </nav></div>{progress && <div class="prog" id="prog"></div>}</header>
 <main><slot /></main>
-<footer><div class="wrap"><span>© Изнанка, {new Date().getFullYear()} · Ставрополье без пропаганды. У каждой цифры есть источник.</span><span class="links"><a href="/razbory/">Разборы</a><a href="/rss.xml">RSS</a></span></div></footer>
+<footer><div class="wrap"><span>© Изнанка, {new Date().getFullYear()} · Ставрополье без пропаганды. У каждой цифры есть источник.</span><span class="links">{nav.map(r => <a href={`/${r.path}/`}>{r.name}</a>)}<a href="/rss.xml">RSS</a></span></div></footer>
 {progress && <script is:inline>const p=document.getElementById('prog');addEventListener('scroll',()=>{const h=document.documentElement;p.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});</script>}
 </body>
 </html>

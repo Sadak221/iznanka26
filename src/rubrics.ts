@@ -1,0 +1,13 @@
+export const RUBRICS = {
+  razbor:   { path: 'razbory',  name: 'Разборы',           short: 'Разбор',    desc: 'Большие материалы о том, что происходит с краем и почему.' },
+  proverka: { path: 'proverka', name: 'Проверка',          short: 'Проверка',  desc: 'Проверяем заявления ставропольских чиновников по первоисточникам.' },
+  cifra:    { path: 'cifra',    name: 'Цифра недели',      short: 'Цифра',     desc: 'Одна цифра из статистики, документов или заявлений и что за ней стоит.' },
+  voyna:    { path: 'voyna',    name: 'Война и край',      short: 'Война',     desc: 'Атаки беспилотников на Ставрополье и погибшие жители края.' },
+  ceny:     { path: 'ceny',     name: 'Цены',              short: 'Цены',      desc: 'Сколько стоит жизнь на Ставрополье: продукты, бензин, ЖКХ, проезд.' },
+  puls:     { path: 'puls',     name: 'Пульс бизнеса',     short: 'Бизнес',    desc: 'Закрытия, банкротства, кредиты: что происходит с бизнесом края.' },
+  nedelya:  { path: 'nedelya',  name: 'Неделя на изнанке', short: 'Неделя',    desc: 'Главное за неделю коротко и со ссылками.' },
+} as const;
+export type RubricKey = keyof typeof RUBRICS;
+export const RUBRIC_KEYS = Object.keys(RUBRICS) as RubricKey[];
+export const url = (p: { id: string; data: { rubric: RubricKey } }) => `/${RUBRICS[p.data.rubric].path}/${p.id}/`;
+export const ruDate = (d: Date) => d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }).replace(' г.', '');

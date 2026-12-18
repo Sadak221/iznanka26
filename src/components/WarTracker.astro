@@ -1,0 +1,23 @@
+---
+import { ATTACKS, ATTACKS_UPDATED, DEAD } from '../data/war';
+const years = [2024, 2025, 2026].map(y => ({ y, n: ATTACKS.filter(a => a.d.endsWith(String(y))).length }));
+const max = Math.max(...years.map(y => y.n));
+const nev = ATTACKS.filter(a => a.where === 'Невинномысск').length;
+const ST = { ok: 'Подтверждено', part: 'Частично', check: 'Нужна проверка' };
+const { full = true } = Astro.props;
+---
+<section class="war">
+<div class="wgrid">
+<div class="wbox"><div class="kick">Атаки беспилотников · с 2024 года</div><div class="big">{ATTACKS.length}</div><p>атаки на Ставропольский край, из них {nev} на Невинномысск</p>
+<div class="yrs">{years.map(y => <div class="yr"><i style={`--h:${y.n / max * 100}%`}></i><span>{y.n}</span><em>{y.y}</em></div>)}</div></div>
+<div class="wbox"><div class="kick">Погибшие на войне жители края</div>
+{DEAD.rows.map((r, i) => <a class={`drow d${i}`} href={r.href} rel="noopener"><span class="dn">{r.n}</span><span class="dl"><b>{r.who}</b><small>{r.how}</small></span></a>)}
+<p class="src">Три цифры считают разное. Власти назвали примерно каждого седьмого из записей ЗАГС. Данные на {DEAD.updated}.</p></div>
+</div>
+{full && <>
+<h2 class="wh">Хроника атак</h2>
+<p class="src">Обновлено {ATTACKS_UPDATED}. В таблице то, что сообщили власти, и то, что подтверждают независимые источники. Атаки, о которых не сообщал никто, сюда не попадают.</p>
+<div class="tbl"><table><thead><tr><th>Дата</th><th>Где</th><th>Объект</th><th>Что известно</th><th>Статус</th></tr></thead><tbody>
+{ATTACKS.map(a => <tr><td class="nw">{a.d}</td><td>{a.where}</td><td>{a.target}</td><td>{a.what}. {a.src.map(([t, h], i) => <>{i > 0 && ', '}<a href={h} rel="noopener">{t}</a></>)}</td><td><span class={`st ${a.st}`}>{ST[a.st]}</span></td></tr>)}
+</tbody></table></div></>}
+</section>
