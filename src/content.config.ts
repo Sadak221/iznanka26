@@ -7,7 +7,7 @@ const posts = defineCollection({
     description: z.string(),
     date: z.coerce.date(),
     kicker: z.string(),
-    rubric: z.enum(['razbor', 'proverka', 'cifra', 'voyna', 'ceny', 'puls', 'nedelya']).default('razbor'),
+    rubric: z.enum(['razbor', 'proverka', 'cifra', 'voyna', 'ceny', 'puls', 'korotko', 'nedelya']).default('razbor'),
     draft: z.boolean().default(false),
     cover: z.string().optional(),
     figs: z.array(z.object({ n: z.string(), l: z.string(), r: z.string().optional() })).optional(),

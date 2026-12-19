@@ -5,6 +5,7 @@ export const RUBRICS = {
   voyna:    { path: 'voyna',    name: 'Война и край',      short: 'Война',     desc: 'Атаки беспилотников на Ставрополье и погибшие жители края.' },
   ceny:     { path: 'ceny',     name: 'Цены',              short: 'Цены',      desc: 'Сколько стоит жизнь на Ставрополье: продукты, бензин, ЖКХ, проезд.' },
   puls:     { path: 'puls',     name: 'Пульс бизнеса',     short: 'Бизнес',    desc: 'Закрытия, банкротства, кредиты: что происходит с бизнесом края.' },
+  korotko:  { path: 'korotko',  name: 'Коротко',           short: 'Коротко',   desc: 'Главное за день по краю: несколько заметок, у каждой ссылка на источник.' },
   nedelya:  { path: 'nedelya',  name: 'Неделя на изнанке', short: 'Неделя',    desc: 'Главное за неделю коротко и со ссылками.' },
 } as const;
 export type RubricKey = keyof typeof RUBRICS;

@@ -7,7 +7,10 @@ import Fall from '../components/Fall.astro';
 import { RUBRICS, RUBRIC_KEYS, url, ruDate } from '../rubrics';
 import { ATTACKS } from '../data/war';
 const posts = (await getCollection('posts', p => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
-const lead = posts.find(p => p.data.rubric === 'razbor') ?? posts[0];
+const kor = posts.find(p => p.data.rubric === 'korotko');
+const korItems = (kor?.rendered?.metadata?.headings ?? []).filter((h: any) => h.depth === 2).slice(0, 5);
+const main = posts.filter(p => p.data.rubric !== 'korotko');
+const lead = main.find(p => p.data.rubric === 'razbor') ?? main[0];
 const check = posts.find(p => p.data.rubric === 'proverka');
 const cifra = posts.find(p => p.data.rubric === 'cifra');
 const live = new Set(posts.map(p => p.data.rubric)); live.add('voyna');
@@ -37,7 +40,9 @@ const today = new Date().toLocaleDateString('ru-RU', { weekday: 'long', day: 'nu
 
 <a class="wstrip" href="/voyna/"><span class="kick">Война и край</span><span class="wn">{ATTACKS.length}</span><span class="wt">атак беспилотников на край с 2024 года · {nev26} из {y26} в 2026-м — на Невинномысск</span><span class="go">Хроника →</span></a>
 
-{posts.length > 1 && <><div class="sec" style="margin-top:56px"><h2>Все материалы</h2></div><div class="grid">{posts.map(p => <Card p={p} />)}</div></>}
+{kor && <section class="kor"><div class="khead"><span class="kick">Коротко</span><span class="kd">{ruDate(kor.data.date)}</span></div><ul>{korItems.map((h: any) => <li><a href={`${url(kor)}#${h.slug}`}>{h.text}</a></li>)}</ul><a class="go" href={`/${RUBRICS.korotko.path}/`}>Все выпуски →</a></section>}
+
+{main.length > 1 && <><div class="sec" style="margin-top:56px"><h2>Все материалы</h2></div><div class="grid">{main.map(p => <Card p={p} />)}</div></>}
 
 <div class="sec" style="margin-top:64px"><h2>Рубрики</h2></div>
 <div class="rubs">{RUBRIC_KEYS.map(k => live.has(k)

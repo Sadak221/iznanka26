@@ -4,7 +4,7 @@ import Mark from '../components/Mark.astro';
 import { getCollection } from 'astro:content';
 import { RUBRICS } from '../rubrics';
 const live = new Set((await getCollection('posts', p => !p.data.draft)).map(p => p.data.rubric)); live.add('voyna');
-const nav = (['razbor','proverka','cifra','voyna','ceny','puls','nedelya'] as const).filter(k => live.has(k)).map(k => RUBRICS[k]);
+const nav = (['razbor','proverka','cifra','voyna','ceny','puls','korotko','nedelya'] as const).filter(k => live.has(k)).map(k => RUBRICS[k]);
 const { title, description, type = 'website', article, progress = false, image } = Astro.props;
 const path = Astro.url.pathname;
 const ogImg = new URL(image ?? (path.startsWith('/voyna/') && path.split('/').filter(Boolean).length === 1 ? '/og/voyna.png' : '/og/default.png'), Astro.site).href;

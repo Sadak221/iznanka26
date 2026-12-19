@@ -198,3 +198,14 @@ a.rub:hover{border-color:rgba(54,226,180,.4)}
 .lcover b{margin-top:40px}
 .scat i{color:rgba(255,107,107,.24)}
 .scat .s0{right:5%;top:9%;font-size:40px}.scat .s1{right:4%;top:auto;bottom:8%;font-size:30px}.scat .s2{left:46%;top:8%;right:auto;font-size:26px}.scat .s3{display:none}
+/* Коротко на главной */
+.kor{margin:28px 0 0;padding:22px 26px;border:1px solid rgba(255,255,255,.1);border-radius:16px;background:rgba(255,255,255,.03)}
+.kor .khead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.kor .kick{font-size:15px}
+.kor .kd{color:var(--muted,#9aa4b2);font-size:14px}
+.kor ul{list-style:none;margin:0;padding:0}
+.kor li{padding:10px 0;border-top:1px solid rgba(255,255,255,.07)}
+.kor li:first-child{border-top:0}
+.kor li a{color:inherit;text-decoration:none;font-weight:600;font-size:17px;line-height:1.35}
+.kor li a:hover{color:var(--mint,#36e2b4)}
+.kor .go{display:inline-block;margin-top:10px;font-size:14px;color:var(--mint,#36e2b4);text-decoration:none}
