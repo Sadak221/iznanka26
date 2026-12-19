@@ -41,9 +41,10 @@ const full = title === 'Изнанка' ? 'Изнанка — Ставропол
 <a class="logo" href="/"><Mark />ИЗНАНКА</a>
 <nav class="menu">
 {nav.map(r => <a href={`/${r.path}/`} class={path.startsWith(`/${r.path}/`) ? 'on' : ''}>{r.name}</a>)}
+<a href="/obeshchaniya/" class={path.startsWith('/obeshchaniya/') ? 'on' : ''}>Обещания</a>
 </nav></div>{progress && <div class="prog" id="prog"></div>}</header>
 <main><slot /></main>
-<footer><div class="wrap"><span>© Изнанка, {new Date().getFullYear()} · Ставрополье без пропаганды. У каждой цифры есть источник.</span><span class="links">{nav.map(r => <a href={`/${r.path}/`}>{r.name}</a>)}<a href="/o-proekte/">О проекте</a><a href="/rss.xml">RSS</a></span></div></footer>
+<footer><div class="wrap"><span>© Изнанка, {new Date().getFullYear()} · Ставрополье без пропаганды. У каждой цифры есть источник.</span><span class="links">{nav.map(r => <a href={`/${r.path}/`}>{r.name}</a>)}<a href="/obeshchaniya/">Обещания губернатора</a><a href="/o-proekte/">О проекте</a><a href="/rss.xml">RSS</a></span></div></footer>
 {progress && <script is:inline>const p=document.getElementById('prog');addEventListener('scroll',()=>{const h=document.documentElement;p.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});</script>}
 <script data-goatcounter="https://marvel1203.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
