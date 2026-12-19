@@ -209,3 +209,11 @@ a.rub:hover{border-color:rgba(54,226,180,.4)}
 .kor li a{color:inherit;text-decoration:none;font-weight:600;font-size:17px;line-height:1.35}
 .kor li a:hover{color:var(--mint,#36e2b4)}
 .kor .go{display:inline-block;margin-top:10px;font-size:14px;color:var(--mint,#36e2b4);text-decoration:none}
+/* document scans in posts */
+.prose figure.doc{width:min(1000px,100% - 40px);margin:36px auto}
+.prose figure.doc img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+.prose figure.doc figcaption{font-size:13px;line-height:1.5;color:var(--muted);margin-top:10px}
+.prose .tbl{width:min(1000px,100% - 40px)}
+.prose .tbl td.nw{text-align:right}
+.prose ul.main{background:var(--panel);border-radius:18px;padding:22px 26px 22px 44px}
+.prose .tbl th:not(:first-child){text-align:right}
