@@ -7,6 +7,13 @@ seoDescription: "Край урезает расходы на 9 млрд рубл
 kicker: "Разбор · деньги"
 rubric: razbor
 cover: "−26%"
+photo:
+  src: "/foto/byudzhet-kraya-2027.webp"
+  alt: "Пустой коридор больницы"
+  caption: "Иллюстрация: коридор больницы в Минске, не на Ставрополье"
+  author: "Homoatrox"
+  license: "CC BY-SA 3.0"
+  url: "https://commons.wikimedia.org/wiki/File:5th_city_hospital_%28Minsk%2C_Belarus%29_p03.jpg"
 figs:
   - { n: "−26%", l: "Стационары больниц", r: "8,9 → 6,6 млрд" }
   - { n: "−28%", l: "ЖКХ", r: "13,7 → 9,8 млрд" }

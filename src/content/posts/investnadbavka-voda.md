@@ -7,6 +7,13 @@ seoDescription: "Краевой водоканал с 2020 года оплати
 kicker: "Разбор · ЖКХ"
 rubric: razbor
 cover: "54,8%"
+photo:
+  src: "/foto/investnadbavka-voda.webp"
+  alt: "Капля воды висит на кране"
+  caption: "Иллюстрация: водопроводный кран"
+  author: "Jon Rawlinson"
+  license: "CC BY 2.0"
+  url: "https://commons.wikimedia.org/wiki/File:Drip_drop_-_Flickr_-_jonrawlinson.jpg"
 figs:
   - { n: "1,8 млрд", l: "Собрано через инвестнадбавку в тарифе", r: "крайводоканал, 2020–2025" }
   - { n: "0 ₽", l: "Дошло из Москвы на очистные КМВ", r: "ждали 4,29 млрд к 2023 году" }
