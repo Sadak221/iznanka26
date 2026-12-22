@@ -14,6 +14,7 @@ photo:
   author: "Jon Rawlinson"
   license: "CC BY 2.0"
   url: "https://commons.wikimedia.org/wiki/File:Drip_drop_-_Flickr_-_jonrawlinson.jpg"
+  pos: "50% 100%"
 figs:
   - { n: "1,8 млрд", l: "Собрано через инвестнадбавку в тарифе", r: "крайводоканал, 2020–2025" }
   - { n: "0 ₽", l: "Дошло из Москвы на очистные КМВ", r: "ждали 4,29 млрд к 2023 году" }
