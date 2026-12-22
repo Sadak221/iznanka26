@@ -241,4 +241,4 @@ a.rub:hover{border-color:rgba(54,226,180,.4)}
 .hero-ph .ph{aspect-ratio:16/9;border-radius:18px}
 .hero-ph figcaption{margin-top:12px;font-size:14px;line-height:1.5;color:var(--muted)}.hero-ph a{color:var(--mint)}
 @media(max-width:640px){.lcover.ph{height:300px}.hero-ph .ph{aspect-ratio:4/3}}
-.src{overflow-wrap:anywhere}
+.src,.kick{overflow-wrap:anywhere}
