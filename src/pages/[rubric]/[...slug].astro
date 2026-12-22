@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { RUBRICS, ruDate } from '../../rubrics';
+import { RUBRICS, ruDate, longestWord } from '../../rubrics';
 export async function getStaticPaths() {
   const posts = await getCollection('posts', p => !p.data.draft);
   return posts.map(p => ({ params: { rubric: RUBRICS[p.data.rubric].path, slug: p.id }, props: { post: p } }));
@@ -14,7 +14,7 @@ const mins = Math.max(1, Math.round((post.body ?? '').split(/\s+/).length / 180)
 ---
 <Base title={d.title} description={d.description} image={`/og/${post.id}.png`} type="article" article={{ date: d.date.toISOString() }} progress>
 <article>
-<div class="col ahead"><a class="kick" href={`/${r.path}/`}>{d.kicker}</a><h1>{d.title}</h1><p class="lede">{d.description}</p>
+<div class="col ahead"><a class="kick" href={`/${r.path}/`}>{d.kicker}</a><h1 style={`--lw:${longestWord(d.title)}`}>{d.title}</h1><p class="lede">{d.description}</p>
 <div class="by"><span><b>Редакция Изнанки</b> · <time datetime={d.date.toISOString()}>{ruDate(d.date)}</time> · {mins} мин чтения</span></div>
 {d.verdict && <div class={`verdict ${d.verdict.tone}`}><div class="q"><span class="kick">Заявление</span><p>«{d.verdict.claim}»</p><small>{d.verdict.who}</small></div><div class="v"><span class="kick">Вердикт</span><b>{d.verdict.v}</b></div></div>}
 </div>

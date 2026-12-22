@@ -11,4 +11,6 @@ export const RUBRICS = {
 export type RubricKey = keyof typeof RUBRICS;
 export const RUBRIC_KEYS = Object.keys(RUBRICS) as RubricKey[];
 export const url = (p: { id: string; data: { rubric: RubricKey } }) => `/${RUBRICS[p.data.rubric].path}/${p.id}/`;
+// длина самого длинного слова: по ней CSS уменьшает заголовок, чтобы слово не вылезло за экран
+export const longestWord = (t: string) => Math.max(...t.split(/[\s-]+/).map(w => w.length));
 export const ruDate = (d: Date) => d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }).replace(' г.', '');

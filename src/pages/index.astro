@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import Mark from '../components/Mark.astro';
 import Card from '../components/Card.astro';
 import Fall from '../components/Fall.astro';
-import { RUBRICS, RUBRIC_KEYS, url, ruDate } from '../rubrics';
+import { RUBRICS, RUBRIC_KEYS, url, ruDate, longestWord } from '../rubrics';
 import { ATTACKS } from '../data/war';
 const posts = (await getCollection('posts', p => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
 const kor = posts.find(p => p.data.rubric === 'korotko');
@@ -29,7 +29,7 @@ const today = new Date().toLocaleDateString('ru-RU', { weekday: 'long', day: 'nu
 <section class="front">
   <a class="lead" href={url(lead)}>
     <div class="lcover">{/^[−-]/.test(lead.data.cover ?? '') && <Fall cls="big" />}<span class="kick">{RUBRICS[lead.data.rubric].name}</span>{lead.data.figs && <div class="scat" aria-hidden="true">{lead.data.figs.slice(1).map((f, i) => <i class={`s${i}`}>{f.n}</i>)}</div>}<b>{lead.data.cover}</b></div>
-    <div class="lbody"><h3>{lead.data.title}</h3><p>{lead.data.description}</p><span class="meta">{ruDate(lead.data.date)} · Читать →</span></div>
+    <div class="lbody"><h3 style={`--lw:${longestWord(lead.data.title)}`}>{lead.data.title}</h3><p>{lead.data.description}</p><span class="meta">{ruDate(lead.data.date)} · Читать →</span></div>
   </a>
   <div class="side">
     {check && <a class={`scheck ${check.data.verdict?.tone ?? 'red'}`} href={url(check)}><span class="kick">Проверка</span><p>«{check.data.verdict?.claim}»</p><small class="who">{check.data.verdict?.who.split('.')[0]}</small><div class="sv"><small>Вердикт</small><b>{check.data.verdict?.v}</b></div></a>}
