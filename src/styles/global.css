@@ -19,11 +19,11 @@ img{max-width:100%;display:block}
 nav.menu{display:flex;gap:26px;font-weight:600;font-size:15px;color:var(--muted)}
 nav.menu a:hover,nav.menu a.on{color:var(--mint)}
 .prog{position:absolute;left:0;bottom:-1px;height:3px;background:var(--mint);width:0}
-@media(max-width:860px){nav.menu{display:none}.logo{font-size:20px}}
+@media(max-width:860px){.logo{font-size:20px}.top .wrap{flex-direction:column;align-items:stretch;justify-content:center;height:auto;gap:12px;padding:14px 0 12px}nav.menu{gap:22px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;margin-right:-20px;padding-right:20px}nav.menu::-webkit-scrollbar{display:none}}
 /* footer */
 footer{border-top:1px solid var(--line);margin-top:80px}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:30px 0 46px;color:var(--muted);font-size:14px}
-footer .links{display:flex;gap:20px}footer a:hover{color:var(--mint)}
+footer .links{display:flex;flex-wrap:wrap;gap:10px 20px}footer .links a{white-space:nowrap}footer a:hover{color:var(--mint)}
 /* home */
 .hero{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;padding:64px 0 56px;align-items:start}
 .hero h1{font-family:U;font-weight:800;font-size:clamp(38px,5vw,66px);line-height:1.04;margin:18px 0 22px;color:var(--head)}
@@ -46,7 +46,7 @@ footer .links{display:flex;gap:20px}footer a:hover{color:var(--mint)}
 .card .img{height:160px;background:linear-gradient(160deg,#18303a,#10161f);display:flex;align-items:end;padding:16px;font-family:U;font-weight:800;font-size:38px;color:var(--mint)}
 .card .t{padding:18px 18px 22px}
 .card h3{font-family:U;font-weight:700;font-size:min(18px,calc(237px/(var(--lw,1)*.83)));line-height:1.3;margin:10px 0 8px;color:var(--head)}
-.card p{font-size:14px;line-height:1.5;color:var(--muted)}
+.card p{font-size:14px;line-height:1.5;color:var(--muted);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}
 .about{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;padding:36px;border-radius:22px;background:var(--panel);margin-top:64px}
 .about h2{font-family:U;font-size:24px;color:#fff;margin-bottom:10px}.about p{color:#b8c1ce;line-height:1.6}
 @media(max-width:860px){.hero{grid-template-columns:1fr;gap:32px;padding-top:40px}.about{grid-template-columns:1fr}}
@@ -241,3 +241,4 @@ a.rub:hover{border-color:rgba(54,226,180,.4)}
 .hero-ph .ph{aspect-ratio:16/9;border-radius:18px}
 .hero-ph figcaption{margin-top:12px;font-size:14px;line-height:1.5;color:var(--muted)}.hero-ph a{color:var(--mint)}
 @media(max-width:640px){.lcover.ph{height:300px}.hero-ph .ph{aspect-ratio:4/3}}
+.src{overflow-wrap:anywhere}
