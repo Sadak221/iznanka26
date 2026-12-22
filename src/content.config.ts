@@ -10,6 +10,8 @@ const posts = defineCollection({
     rubric: z.enum(['razbor', 'proverka', 'cifra', 'voyna', 'ceny', 'puls', 'korotko', 'nedelya']).default('razbor'),
     draft: z.boolean().default(false),
     cover: z.string().optional(),
+    // обложка с фото: файл public/foto/<id>.webp готовит tools/foto.py, подпись и автор обязательны
+    photo: z.object({ src: z.string(), alt: z.string(), caption: z.string(), author: z.string(), license: z.string(), url: z.string().url(), pos: z.string().default('50% 50%') }).optional(),
     figs: z.array(z.object({ n: z.string(), l: z.string(), r: z.string().optional() })).optional(),
     fact: z.object({ n: z.string(), t: z.string() }).optional(),
     verdict: z.object({ v: z.string(), tone: z.enum(['red', 'amber', 'mint']).default('red'), claim: z.string(), who: z.string() }).optional(),

@@ -28,7 +28,8 @@ const today = new Date().toLocaleDateString('ru-RU', { weekday: 'long', day: 'nu
 <div class="sec"><h2>Главное</h2></div>
 <section class="front">
   <a class="lead" href={url(lead)}>
-    <div class="lcover">{/^[−-]/.test(lead.data.cover ?? '') && <Fall cls="big" />}<span class="kick">{RUBRICS[lead.data.rubric].name}</span>{lead.data.figs && <div class="scat" aria-hidden="true">{lead.data.figs.slice(1).map((f, i) => <i class={`s${i}`}>{f.n}</i>)}</div>}<b>{lead.data.cover}</b></div>
+    {lead.data.photo ? <div class="lcover ph"><img src={lead.data.photo.src} alt={lead.data.photo.alt} style={`object-position:${lead.data.photo.pos}`} /><span class="kick">{RUBRICS[lead.data.rubric].name}</span><small>{lead.data.photo.caption.split(':')[0]}</small></div> :
+    <div class="lcover">{/^[−-]/.test(lead.data.cover ?? '') && <Fall cls="big" />}<span class="kick">{RUBRICS[lead.data.rubric].name}</span>{lead.data.figs && <div class="scat" aria-hidden="true">{lead.data.figs.slice(1).map((f, i) => <i class={`s${i}`}>{f.n}</i>)}</div>}<b>{lead.data.cover}</b></div>}
     <div class="lbody"><h3 style={`--lw:${longestWord(lead.data.title)}`}>{lead.data.title}</h3><p>{lead.data.description}</p><span class="meta">{ruDate(lead.data.date)} · Читать →</span></div>
   </a>
   <div class="side">

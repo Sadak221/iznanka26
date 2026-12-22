@@ -18,6 +18,7 @@ const mins = Math.max(1, Math.round((post.body ?? '').split(/\s+/).length / 180)
 <div class="by"><span><b>Редакция Изнанки</b> · <time datetime={d.date.toISOString()}>{ruDate(d.date)}</time> · {mins} мин чтения</span></div>
 {d.verdict && <div class={`verdict ${d.verdict.tone}`}><div class="q"><span class="kick">Заявление</span><p>«{d.verdict.claim}»</p><small>{d.verdict.who}</small></div><div class="v"><span class="kick">Вердикт</span><b>{d.verdict.v}</b></div></div>}
 </div>
+{d.photo && <figure class="hero-ph"><div class="ph"><img src={d.photo.src} alt={d.photo.alt} width="1600" height="900" style={`object-position:${d.photo.pos}`} /></div><figcaption>{d.photo.caption}. Фото: <a href={d.photo.url} rel="noopener">{d.photo.author}</a>, {d.photo.license}, обработка «Изнанки»</figcaption></figure>}
 <div class="prose"><Content /></div>
 </article>
 </Base>

@@ -5,6 +5,13 @@ date: 2026-12-22T14:00:00Z
 kicker: "Разбор · школы и сады"
 rubric: razbor
 cover: "10 садов из 36"
+photo:
+  src: "/foto/shkoly-i-sady-novoaleksandrovsk.webp"
+  alt: "Пустой класс: зелёная доска, парты и стулья без учеников"
+  caption: "Иллюстрация: класс заброшенной школы, не в Новоалександровском округе"
+  author: "Dejan Krsmanovic"
+  license: "CC BY 2.0"
+  url: "https://commons.wikimedia.org/wiki/File:Old_Classroom_Interior_(47024892221).jpg"
 figs:
   - { n: "2", l: "Сельские школы решили ликвидировать", r: "хутор Воровский и станица Воскресенская" }
   - { n: "2", l: "Детских сада решили ликвидировать", r: "оба в Новоалександровске" }
