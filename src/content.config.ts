@@ -6,6 +6,11 @@ const posts = defineCollection({
     title: z.string(),
     description: z.string(),
     date: z.coerce.date(),
+    // дата заметной правки вышедшего текста: уходит поисковикам, на странице не показывается
+    updated: z.coerce.date().optional(),
+    // заголовок (до ~65 знаков) и описание (до ~170) для выдачи поисковиков; на странице остаются title и description
+    seoTitle: z.string().max(75).optional(),
+    seoDescription: z.string().max(180).optional(),
     kicker: z.string(),
     rubric: z.enum(['razbor', 'proverka', 'cifra', 'voyna', 'ceny', 'puls', 'korotko', 'nedelya']).default('razbor'),
     draft: z.boolean().default(false),

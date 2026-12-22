@@ -1,7 +1,9 @@
 ---
+import { existsSync } from 'node:fs';
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { RUBRICS, ruDate, longestWord } from '../../rubrics';
+import Card from '../../components/Card.astro';
+import { RUBRICS, ruDate, longestWord, url } from '../../rubrics';
 export async function getStaticPaths() {
   const posts = await getCollection('posts', p => !p.data.draft);
   return posts.map(p => ({ params: { rubric: RUBRICS[p.data.rubric].path, slug: p.id }, props: { post: p } }));
@@ -10,9 +12,16 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 const d = post.data;
 const r = RUBRICS[d.rubric];
+// «Коротко» ищут по дате, а не по слову «коротко»
+const seoTitle = d.seoTitle ?? (d.rubric === 'korotko' ? `Новости Ставрополья, ${ruDate(d.date)}` : undefined);
+// ещё три материала: сначала из той же рубрики, потом самые свежие
+const more = (await getCollection('posts', p => !p.data.draft && p.id !== post.id && p.data.rubric !== 'korotko'))
+  .sort((a, b) => +(b.data.rubric === d.rubric) - +(a.data.rubric === d.rubric) || +b.data.date - +a.data.date).slice(0, 3);
+// у «Коротко» своей картинки для ссылок нет: берём общую, а не битый адрес
+const og = existsSync(`public/og/${post.id}.png`) ? `/og/${post.id}.png` : '/og/default.png';
 const mins = Math.max(1, Math.round((post.body ?? '').split(/\s+/).length / 180));
 ---
-<Base title={d.title} description={d.description} image={`/og/${post.id}.png`} type="article" article={{ date: d.date.toISOString() }} progress>
+<Base title={d.title} description={d.description} image={og} type="article" seoTitle={seoTitle} seoDescription={d.seoDescription} crumbs={[{ name: r.name, path: `/${r.path}/` }, { name: d.title, path: url(post) }]} article={{ date: d.date.toISOString(), updated: d.updated?.toISOString() }} progress>
 <article>
 <div class="col ahead"><a class="kick" href={`/${r.path}/`}>{d.kicker}</a><h1 style={`--lw:${longestWord(d.title)}`}>{d.title}</h1><p class="lede">{d.description}</p>
 <div class="by"><span><b>Редакция Изнанки</b> · <time datetime={d.date.toISOString()}>{ruDate(d.date)}</time> · {mins} мин чтения</span></div>
@@ -21,4 +30,5 @@ const mins = Math.max(1, Math.round((post.body ?? '').split(/\s+/).length / 180)
 {d.photo && <figure class="hero-ph"><div class="ph"><img src={d.photo.src} alt={d.photo.alt} width="1600" height="900" style={`object-position:${d.photo.pos}`} /></div><figcaption>{d.photo.caption}. Фото: <a href={d.photo.url} rel="noopener">{d.photo.author}</a>, {d.photo.license}, обработка «Изнанки»</figcaption></figure>}
 <div class="prose"><Content /></div>
 </article>
+{more.length > 0 && <div class="wrap" style="margin-top:72px"><div class="sec"><h2>Читайте также</h2></div><div class="grid">{more.map(p => <Card p={p} />)}</div></div>}
 </Base>
