@@ -29,6 +29,7 @@ const mins = Math.max(1, Math.round((post.body ?? '').split(/\s+/).length / 180)
 </div>
 {d.photo && <figure class="hero-ph"><div class="ph"><img src={d.photo.src} alt={d.photo.alt} width="1600" height="900" style={`object-position:${d.photo.pos}`} /></div><figcaption>{d.photo.caption}. Фото: <a href={d.photo.url} rel="noopener">{d.photo.author}</a>, {d.photo.license}, обработка «Изнанки»</figcaption></figure>}
 <div class="prose"><Content /></div>
+{d.card && existsSync(`public/cards/${post.id}.png`) && <div class="col kart"><img src={`/cards/${post.id}.png`} alt={`${d.card.n}: ${d.card.t}`} width="1080" height="1080" loading="lazy" /><div><h2>Карточка, чтобы переслать</h2><p>Одна цифра из этого текста. Сохраните и отправьте в чат.</p><a class="pdf" href={`/cards/${post.id}.png`} download={`iznanka-${post.id}.png`}>Сохранить картинку</a></div></div>}
 </article>
 {more.length > 0 && <div class="wrap more" style="margin-top:72px"><div class="sec"><h2>Читайте также</h2></div><div class="grid">{more.map(p => <Card p={p} />)}</div></div>}
 </Base>

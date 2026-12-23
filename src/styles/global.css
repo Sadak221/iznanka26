@@ -273,3 +273,8 @@ a.rub:hover{border-color:rgba(54,226,180,.4)}
 .ob-src{margin-top:auto;padding-top:10px;font-size:13px;color:var(--muted)}
 .ob-m{margin-top:36px;max-width:820px;line-height:1.6}
 @media(max-width:860px){.ob-hero{grid-template-columns:1fr}.ob-r2{border-left:0;border-top:1px solid var(--line)}.ob-l{padding:24px 20px}.ob-dl div{grid-template-columns:1fr;gap:4px}.ob-grid{grid-template-columns:1fr}}
+/* карточка с одной цифрой */
+.kart{display:grid;grid-template-columns:240px 1fr;gap:28px;align-items:center;margin-top:48px}
+.kart img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+.kart h2{font-family:U;font-weight:700;font-size:21px;color:#fff;margin-bottom:8px}.kart p{color:var(--muted);line-height:1.5;margin-bottom:18px}.kart .pdf{display:inline-block}
+@media(max-width:640px){.kart{grid-template-columns:1fr}}
