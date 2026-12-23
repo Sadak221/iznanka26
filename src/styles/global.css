@@ -281,7 +281,7 @@ a.rub:hover{border-color:rgba(54,226,180,.4)}
 .tell{margin-top:44px;border-top:1px solid var(--line);padding-top:22px;font-size:17px;line-height:1.55}.tell a{color:var(--mint);border-bottom:1px solid rgba(54,226,180,.4)}
 /* поделиться */
 .share{margin-top:48px;scroll-margin-top:90px}.share h2{font-family:U;font-weight:700;font-size:21px;color:#fff;margin-bottom:16px}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}button.pdf{background:none;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer}.share .pdf{font-size:15px;padding:10px 18px}[hidden]{display:none!important}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}button.pdf{background:none;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer}.ic{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1px solid rgba(54,226,180,.4);background:none;color:var(--mint);cursor:pointer;padding:0;transition:background .2s,color .2s}.ic:hover,.ic:focus-visible{background:var(--mint);color:#0e1116}.ic svg{width:24px;height:24px;fill:currentColor}.ic svg.ln{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.share .ok{color:var(--mint);font-size:15px;font-weight:600}[hidden]{display:none!important}
 /* письмо в редакцию */
 .pismo{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px 30px;margin:24px auto 36px}
 .pismo label{display:block;color:#fff;font-weight:600;font-size:16px;margin:18px 0 8px}.pismo label:first-child{margin-top:0}.pismo label span{color:var(--muted);font-weight:500}
