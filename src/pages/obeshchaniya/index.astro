@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro';
+import { STORIES, ST, OB_UPDATED } from '../../data/obeshchali';
+const [hero, ...rest] = STORIES;
+const n = (s: string) => STORIES.filter(x => x.st === s).length;
+const words = ['ноль', 'одно', 'два', 'три', 'четыре', 'пять', 'шесть', 'семь', 'восемь', 'девять', 'десять'];
+const gen = ['', 'одного', 'двух', 'трёх', 'четырёх', 'пяти', 'шести', 'семи', 'восьми', 'девяти', 'десяти'];
+const cls = (b: boolean | 'ok') => b === 'ok' ? 'ok' : b ? 'x' : '';
+---
+<Base title="Обещали, и где?" image="/og/obeshchaniya.png" description="Что власти Ставрополья обещали жителям края и что из этого вышло: приют на КМВ, прибавка учителям, коммуналка, онкодиспансер. У каждого обещания есть разбор.">
+<div class="wrap rhead"><div class="kick">Обещания власти</div><h1>Обещали, и где?</h1>
+<p class="lede">Что власти края обещали жителям и что из этого вышло. Только то, что касается каждого: зарплаты, коммуналка, больницы, школы, безопасность. Из {gen[STORIES.length]} обещаний <b class="ob-r">{words[n('failed')]} не выполнены</b>, одно перенесли дважды, а единственное выполненное сделали на два года позже.</p></div>
+<div class="wrap">
+<article class="ob-hero">
+<div class="ob-l"><span class={`ob-b ${ST[hero.st].tone}`}>{hero.badge ?? ST[hero.st].name}</span>
+<h2>{hero.q}</h2>
+<dl class="ob-dl">
+<div><dt>Обещали</dt><dd><b>{hero.promise}.</b> {hero.who}. <a href={hero.promiseLink[1]} rel="noopener">{hero.promiseLink[0]}</a></dd></div>
+<div><dt>Что вышло</dt><dd>{hero.result}</dd></div>
+<div><dt>Кто отвечает</dt><dd>{hero.resp}</dd></div>
+<div><dt>Что это значит</dt><dd class="ob-you">{hero.you}</dd></div>
+</dl>
+{hero.article && <a class="ob-more" href={hero.article}>Читать разбор</a>}</div>
+<div class="ob-r2"><div class="kick">Сколько ждут</div><div class="ob-big red">{hero.big}</div>
+<ol class="ob-tl">{hero.steps.map(([w, t, bad]) => <li class={cls(bad)}><b>{w}.</b> {t}</li>)}</ol></div>
+</article>
+<h2 class="ob-h">Другие обещания</h2>
+<div class="ob-grid">
+{rest.map(s => <article class="ob-c" id={s.id}>
+<span class={`ob-b ${ST[s.st].tone}`}>{s.badge ?? ST[s.st].name}</span>
+<h3>{s.article ? <a href={s.article}>{s.q}</a> : s.q}</h3>
+<p class="ob-p"><span>Обещали.</span> {s.promise}. {s.who}. <a href={s.promiseLink[1]} rel="noopener">{s.promiseLink[0]}</a></p>
+<p class="ob-p"><span>Вышло.</span> {s.result}.</p>
+<p class="ob-p"><span>Кто отвечает.</span> {s.resp}.</p>
+<div class={`ob-num ${ST[s.st].tone}`}><b>{s.big}</b><small>{s.bigL}</small></div>
+<p class="ob-you">{s.you}.</p>
+<ol class="ob-tl sm">{s.steps.map(([w, t, bad]) => <li class={cls(bad)}><b>{w}.</b> {t}</li>)}</ol>
+{s.article ? <a class="ob-more sm" href={s.article}>Читать разбор</a> : <p class="ob-src">Источники: {s.src.map(([t, h], i) => <>{i > 0 && ' · '}<a href={h} rel="noopener">{t}</a></>)}</p>}
+</article>)}
+</div>
+<p class="src ob-m">Обновлено {OB_UPDATED}. «Сделано» ставим, только когда это подтверждено, а не когда чиновник отчитался. Знаете обещание, которое касается вашего города, или видите, что на месте всё иначе? Напишите: iznanka26@proton.me</p>
+</div>
+</Base>
