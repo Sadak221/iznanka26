@@ -46,9 +46,7 @@ const today = new Date().toLocaleDateString('ru-RU', { weekday: 'long', day: 'nu
 {main.length > 1 && <><div class="sec" style="margin-top:56px"><h2>Все материалы</h2></div><div class="grid">{main.map(p => <Card p={p} />)}</div></>}
 
 <div class="sec" style="margin-top:64px"><h2>Рубрики</h2></div>
-<div class="rubs">{RUBRIC_KEYS.map(k => live.has(k)
-  ? <a class="rub" href={`/${RUBRICS[k].path}/`}><b>{RUBRICS[k].name}</b><span>{RUBRICS[k].desc}</span></a>
-  : <div class="rub soon"><b>{RUBRICS[k].name}</b><span>{RUBRICS[k].desc}</span><em>Скоро</em></div>)}</div>
+<div class="rubs">{RUBRIC_KEYS.filter(k => live.has(k)).map(k => <a class="rub" href={`/${RUBRICS[k].path}/`}><b>{RUBRICS[k].name}</b><span>{RUBRICS[k].desc}</span></a>)}</div>
 
 <section class="about"><Mark size={96} /><div><h2>Что такое Изнанка</h2><p>Независимое издание о Ставропольском крае. Экономика, цены, ЖКХ и бюджет: что происходит на самом деле и почему. Каждая цифра здесь из первоисточника, ссылка стоит прямо в тексте. Заявления чиновников мы проверяем, а не пересказываем.</p></div></section>
 </div>
