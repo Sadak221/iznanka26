@@ -24,11 +24,11 @@ const mins = Math.max(1, Math.round((post.body ?? '').split(/\s+/).length / 180)
 <Base title={d.title} description={d.description} image={og} type="article" seoTitle={seoTitle} seoDescription={d.seoDescription} crumbs={[{ name: r.name, path: `/${r.path}/` }, { name: d.title, path: url(post) }]} article={{ date: d.date.toISOString(), updated: d.updated?.toISOString() }} progress>
 <article>
 <div class="col ahead"><a class="kick" href={`/${r.path}/`}>{d.kicker}</a><h1 style={`--lw:${longestWord(d.title)}`}>{d.title}</h1><p class="lede">{d.description}</p>
-<div class="by"><span><b>Редакция Изнанки</b> · <time datetime={d.date.toISOString()}>{ruDate(d.date)}</time> · {mins} мин чтения</span></div>
+<div class="by"><span><b>Редакция Изнанки</b> · <time datetime={d.date.toISOString()}>{ruDate(d.date)}</time> · {mins} мин чтения</span><span data-pdf></span></div>
 {d.verdict && <div class={`verdict ${d.verdict.tone}`}><div class="q"><span class="kick">Заявление</span><p>«{d.verdict.claim}»</p><small>{d.verdict.who}</small></div><div class="v"><span class="kick">Вердикт</span><b>{d.verdict.v}</b></div></div>}
 </div>
 {d.photo && <figure class="hero-ph"><div class="ph"><img src={d.photo.src} alt={d.photo.alt} width="1600" height="900" style={`object-position:${d.photo.pos}`} /></div><figcaption>{d.photo.caption}. Фото: <a href={d.photo.url} rel="noopener">{d.photo.author}</a>, {d.photo.license}, обработка «Изнанки»</figcaption></figure>}
 <div class="prose"><Content /></div>
 </article>
-{more.length > 0 && <div class="wrap" style="margin-top:72px"><div class="sec"><h2>Читайте также</h2></div><div class="grid">{more.map(p => <Card p={p} />)}</div></div>}
+{more.length > 0 && <div class="wrap more" style="margin-top:72px"><div class="sec"><h2>Читайте также</h2></div><div class="grid">{more.map(p => <Card p={p} />)}</div></div>}
 </Base>

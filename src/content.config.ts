@@ -14,6 +14,8 @@ const posts = defineCollection({
     kicker: z.string(),
     rubric: z.enum(['razbor', 'proverka', 'cifra', 'voyna', 'ceny', 'puls', 'korotko', 'nedelya']).default('razbor'),
     draft: z.boolean().default(false),
+    // false: не делать PDF для пересылки, даже если разбор большой (tools/pdf.mjs)
+    pdf: z.boolean().default(true),
     cover: z.string().optional(),
     // обложка с фото: файл public/foto/<id>.webp готовит tools/foto.py, подпись и автор обязательны
     photo: z.object({ src: z.string(), alt: z.string(), caption: z.string(), author: z.string(), license: z.string(), url: z.string().url(), pos: z.string().default('50% 50%') }).optional(),

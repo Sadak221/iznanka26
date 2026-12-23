@@ -5,6 +5,7 @@ date: 2026-12-23
 seoTitle: "Подростки и диверсии: кто их втягивает и что известно о роли ФСБ"
 kicker: "Разбор · подростки"
 rubric: razbor
+pdf: false
 photo:
   src: "/foto/podrostki-i-fsb.webp"
   alt: "Закрытые двери камер в пустом тюремном коридоре"
