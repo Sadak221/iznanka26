@@ -6,7 +6,7 @@ import { RUBRICS } from '../rubrics';
 import { TELEGRAM } from '../site';
 const live = new Set((await getCollection('posts', p => !p.data.draft)).map(p => p.data.rubric)); live.add('voyna');
 const nav = (['razbor','proverka','cifra','voyna','ceny','puls','korotko','nedelya'] as const).filter(k => live.has(k)).map(k => RUBRICS[k]);
-const { title, description, type = 'website', article, progress = false, image, seoTitle, seoDescription, crumbs = [], noindex = false } = Astro.props;
+const { title, description, type = 'website', article, progress = false, image, seoTitle, seoDescription, crumbs = [], noindex = false, quiet = false } = Astro.props;
 const path = Astro.url.pathname;
 const ogImg = new URL(image ?? (path.startsWith('/voyna/') && path.split('/').filter(Boolean).length === 1 ? '/og/voyna.png' : '/og/default.png'), Astro.site).href;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
@@ -52,8 +52,8 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })
 {nav.map(r => <a href={`/${r.path}/`} class={path.startsWith(`/${r.path}/`) ? 'on' : ''}>{r.name}</a>)}
 </nav></div>{progress && <div class="prog" id="prog"></div>}</header>
 <main><slot /></main>
-<footer><div class="wrap"><span>© Изнанка, {new Date().getFullYear()} · Ставрополье без прикрас. У каждой цифры есть источник.</span><span class="links">{nav.map(r => <a href={`/${r.path}/`}>{r.name}</a>)}<a href="/o-proekte/">О проекте</a>{TELEGRAM && <a href={TELEGRAM} rel="noopener">Telegram</a>}<a href="/rss.xml">RSS</a></span></div></footer>
+<footer><div class="wrap"><span>© Изнанка, {new Date().getFullYear()} · Ставрополье без прикрас. У каждой цифры есть источник.</span><span class="links">{nav.map(r => <a href={`/${r.path}/`}>{r.name}</a>)}<a href="/svyaz/">Написать нам</a><a href="/o-proekte/">О проекте</a>{TELEGRAM && <a href={TELEGRAM} rel="noopener">Telegram</a>}<a href="/rss.xml">RSS</a></span></div></footer>
 {progress && <script is:inline>const p=document.getElementById('prog');addEventListener('scroll',()=>{const h=document.documentElement;p.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});</script>}
-<script data-goatcounter="https://marvel1203.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+{!quiet && <script is:inline data-goatcounter="https://marvel1203.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>}
 </body>
 </html>

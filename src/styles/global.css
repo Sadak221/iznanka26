@@ -242,3 +242,13 @@ a.rub:hover{border-color:rgba(54,226,180,.4)}
 .hero-ph figcaption{margin-top:12px;font-size:14px;line-height:1.5;color:var(--muted)}.hero-ph a{color:var(--mint)}
 @media(max-width:640px){.lcover.ph{height:300px}.hero-ph .ph{aspect-ratio:4/3}}
 .src,.kick{overflow-wrap:anywhere}
+/* врезка «что это значит для семьи» */
+.prose aside.family{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--mint);border-radius:0 0 18px 18px;padding:26px 30px 14px;margin:36px auto}
+.prose aside.family h4{font-family:U;font-weight:700;font-size:21px;line-height:1.3;color:#fff;margin:0 0 14px}
+.prose aside.family p{font-size:17px;line-height:1.6;margin-bottom:14px}
+/* карточка с цифрой и приглашение написать */
+.kart{display:grid;grid-template-columns:240px 1fr;gap:28px;align-items:center;margin-top:48px}
+.kart img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+.kart h2{font-family:U;font-weight:700;font-size:21px;color:#fff;margin-bottom:8px}.kart p{color:var(--muted);line-height:1.5;margin-bottom:18px}.kart .pdf{display:inline-block}
+.tell{margin-top:44px;border-top:1px solid var(--line);padding-top:22px;font-size:17px;line-height:1.55}.tell a{color:var(--mint);border-bottom:1px solid rgba(54,226,180,.4)}
+@media(max-width:640px){.kart{grid-template-columns:1fr}}

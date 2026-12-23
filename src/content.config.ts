@@ -20,6 +20,8 @@ const posts = defineCollection({
     // обложка с фото: файл public/foto/<id>.webp готовит tools/foto.py, подпись и автор обязательны
     photo: z.object({ src: z.string(), alt: z.string(), caption: z.string(), author: z.string(), license: z.string(), url: z.string().url(), pos: z.string().default('50% 50%') }).optional(),
     figs: z.array(z.object({ n: z.string(), l: z.string(), r: z.string().optional() })).optional(),
+    // карточка с одной цифрой: tools/kartochki.mjs рисует public/cards/<id>.png
+    card: z.object({ n: z.string(), t: z.string(), s: z.string() }).optional(),
     fact: z.object({ n: z.string(), t: z.string() }).optional(),
     verdict: z.object({ v: z.string(), tone: z.enum(['red', 'amber', 'mint']).default('red'), claim: z.string(), who: z.string() }).optional(),
   }),
