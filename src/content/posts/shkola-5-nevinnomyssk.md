@@ -33,7 +33,11 @@ photo:
 
 Школа № 20 большая. В 2024/25 учебном году, до объединения, там [учились 1735 человек](https://gorononevinsk.ru/wp-content/uploads/2025/09/%D0%BF%D1%83%D0%B1%D0%BB%D0%B8%D1%87.%D0%B4%D0%BE%D0%BA%D0%BB%D0%B0%D0%B4-2025-%D1%82%D0%BE%D1%87%D0%BD%D0%BE.pdf), а на её сайте сейчас указано почти вдвое меньше мест, [980](https://sh20-nsk.gosuslugi.ru/svedeniya-ob-obrazovatelnoy-organizatsii/materialno-tehnicheskoe-obespechenie-dostupnaya-sreda/). К какому году относится это число и сколько смен в школе, мы не знаем.
 
+<figure class="scan"><a href="/img/skrin/shkola-20-mesta.webp"><img src="/img/skrin/shkola-20-mesta.webp" alt="Страница сайта школы № 20: 980 учебных мест, 49 кабинетов" width="1540" height="485" loading="lazy" /></a><figcaption><b>980 учебных мест.</b> Скриншот сайта школы № 20, 23 декабря 2026 года. Выделение наше.</figcaption></figure>
+
 В школе № 5 в том же 2024/25 году было [273 ученика](https://gorononevinsk.ru/wp-content/uploads/2025/09/%D0%BF%D1%83%D0%B1%D0%BB%D0%B8%D1%87.%D0%B4%D0%BE%D0%BA%D0%BB%D0%B0%D0%B4-2025-%D1%82%D0%BE%D1%87%D0%BD%D0%BE.pdf). Кого и куда переведут, не сказано: дети могут перейти как из здания пятой школы, так и в него.
+
+<figure class="scan"><a href="/img/skrin/shkola-5-doklad.webp"><img src="/img/skrin/shkola-5-doklad.webp" alt="Таблица с числом учеников в школах Невинномысска, выделены школы № 5 и № 20" width="1712" height="1304" loading="lazy" /></a><figcaption><b>273 ученика в школе № 5 и 1735 в школе № 20, 2024/25 учебный год.</b> Таблица из доклада управления образования Невинномысска. Выделение наше. Нажмите на картинку, чтобы увеличить.</figcaption></figure>
 
 ## Чего мы не знаем
 

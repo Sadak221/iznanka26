@@ -242,3 +242,6 @@ a.rub:hover{border-color:rgba(54,226,180,.4)}
 .hero-ph figcaption{margin-top:12px;font-size:14px;line-height:1.5;color:var(--muted)}.hero-ph a{color:var(--mint)}
 @media(max-width:640px){.lcover.ph{height:300px}.hero-ph .ph{aspect-ratio:4/3}}
 .src,.kick{overflow-wrap:anywhere}
+.prose figure.scan{width:min(860px,100% - 40px);margin:32px auto;background:var(--panel);border:1px solid rgba(54,226,180,.45);border-radius:18px;padding:14px 14px 0;overflow:hidden}
+.scan a{display:block;border:0}.scan img{display:block;width:100%;height:auto;border-radius:9px}
+.scan figcaption{font-size:14px;line-height:1.45;color:var(--muted);padding:14px 6px 16px}.scan figcaption b{color:#fff}
