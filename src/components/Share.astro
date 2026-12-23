@@ -1,0 +1,20 @@
+---
+// Кнопки «Поделиться»: обычные ссылки, без чужих скриптов и счётчиков
+// calm: тексты без PDF (см. pdf: false), открытый репост во «ВКонтакте» или «Одноклассниках» опасен для читателя
+const { path, title, calm = false } = Astro.props;
+const link = new URL(path, Astro.site).href;
+const u = encodeURIComponent(link), t = encodeURIComponent(title);
+const nets = [
+  { n: 'Telegram', h: `https://t.me/share/url?url=${u}&text=${t}` },
+  { n: 'WhatsApp', h: `https://wa.me/?text=${encodeURIComponent(`${title}\n${link}`)}` },
+  ...(calm ? [] : [
+    { n: 'ВКонтакте', h: `https://vk.com/share.php?url=${u}&title=${t}` },
+    { n: 'Одноклассники', h: `https://connect.ok.ru/offer?url=${u}&title=${t}` },
+  ]),
+];
+---
+<div class="col share" id="podelitsya" data-link={link} data-title={title}><h2>Поделиться</h2>
+<div class="row">{nets.map(x => <a class="pdf" href={x.h} target="_blank" rel="noopener noreferrer">{x.n}</a>)}<button class="pdf" type="button" data-copy hidden>Скопировать ссылку</button><button class="pdf" type="button" data-more hidden>Другое приложение</button></div></div>
+<script is:inline>(()=>{const s=document.getElementById('podelitsya'),{link,title}=s.dataset,c=s.querySelector('[data-copy]'),m=s.querySelector('[data-more]');
+if(navigator.clipboard){c.hidden=false;c.onclick=()=>navigator.clipboard.writeText(link).then(()=>{c.textContent='Ссылка скопирована';setTimeout(()=>c.textContent='Скопировать ссылку',2500)},()=>{c.textContent=link})}
+if(navigator.share){m.hidden=false;m.onclick=()=>navigator.share({title,url:link}).catch(()=>{})}})()</script>

@@ -18,7 +18,7 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 
 const PRINT = `
 :root{--bg:#fff;--panel:#f2f5f7;--panel2:#e8edf0;--ink:#1a2027;--head:#0e1116;--muted:#5a6573;--line:#cfd6dd;--mint:#0a8f6d;--red:#cf3434;--ru:#8b98a8}
 html,body{background:#fff}
-.top,footer,.prog,.more,.pdf,.kart{display:none!important}
+.top,footer,.prog,.more,.pdf,.kart,.tell,.share{display:none!important}
 .prose,.prose em,.lede{color:#1a2027!important}
 h1,h2,h3,h4,.prose strong,.by b,.cols .c span,.verdict .q p,.prose blockquote p,.prose figure.quote blockquote p{color:#0e1116!important}
 .prose blockquote p:last-child:not(:first-child){color:#5a6573!important}
@@ -73,7 +73,7 @@ async function print(browser, base, post) {
     for (const a of document.querySelectorAll('a[href]')) if (a.href.startsWith(base)) a.href = site + a.href.slice(base.length);
     // уменьшаем картинки: файл должен быстро открываться с телефона
     // блок «Читайте также» в PDF скрыт, а его ленивые картинки не загрузились бы никогда
-    document.querySelectorAll('.more, .kart').forEach(e => e.remove());
+    document.querySelectorAll('.more, .kart, .share').forEach(e => e.remove());
     for (const img of document.images) {
       img.loading = 'eager';
       await img.decode().catch(() => {});
