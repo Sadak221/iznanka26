@@ -1,44 +1,43 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { PROMISES, PROMISES_UPDATED, STATUS, type Status } from '../../data/promises';
-const order: Status[] = ['done', 'progress', 'moved', 'failed', 'silence'];
-const count = Object.fromEntries(order.map(s => [s, PROMISES.filter(p => p.status === s).length])) as Record<Status, number>;
-const total = PROMISES.length;
-const late = count.moved + count.failed + count.silence;
-const topics = [...new Set(PROMISES.map(p => p.topic))];
-const rank: Record<Status, number> = { failed: 0, silence: 1, moved: 2, progress: 3, done: 4 };
-const list = [...PROMISES].sort((a, b) => rank[a.status] - rank[b.status]);
+import { STORIES, ST, OB_UPDATED } from '../../data/obeshchali';
+const [hero, ...rest] = STORIES;
+const n = (s: string) => STORIES.filter(x => x.st === s).length;
+const words = ['ноль', 'одно', 'два', 'три', 'четыре', 'пять', 'шесть', 'семь', 'восемь', 'девять', 'десять'];
+const gen = ['', 'одного', 'двух', 'трёх', 'четырёх', 'пяти', 'шести', 'семи', 'восьми', 'девяти', 'десяти'];
+const cls = (b: boolean | 'ok') => b === 'ok' ? 'ok' : b ? 'x' : '';
 ---
-<Base title="Обещания губернатора" image="/og/obeshchaniya.png" description="Что обещал губернатор Ставропольского края Владимир Владимиров, к какому сроку и что из этого вышло. Каждый статус подтверждён ссылкой.">
-<div class="wrap rhead"><div class="kick">Изнанка следит за властью</div><h1>Обещания губернатора</h1>
-<p class="lede">Что обещал Владимир Владимиров, к какому сроку и что из этого вышло. Берём обещания с конкретным сроком или цифрой, данные с 2021 года: из посланий, прямых линий, соглашений и официальных заявлений. Отчётам не верим на слово: ищем жалобы жителей, публикации независимых СМИ и данные закупок. У каждого статуса есть ссылка.</p></div>
+<Base title="Обещали, и где?" image="/og/obeshchaniya.png" description="Что власти Ставрополья обещали жителям края и что из этого вышло: приют на КМВ, прибавка учителям, коммуналка, онкодиспансер. У каждого обещания есть разбор.">
+<div class="wrap rhead"><div class="kick">Обещания власти</div><h1>Обещали, и где?</h1>
+<p class="lede">Что власти края обещали жителям и что из этого вышло. Только то, что касается каждого: зарплаты, коммуналка, больницы, школы, безопасность. Из {gen[STORIES.length]} обещаний <b class="ob-r">{words[n('failed')]} не выполнены</b>, одно перенесли дважды, а единственное выполненное сделали на два года позже.</p></div>
 <div class="wrap">
-<section class="pt-head">
-<div class="pt-total"><div class="kick">Отслеживаем</div><div class="big">{total}</div><p>обещаний, из них <b class="r">{late}</b> с сорванным, перенесённым или непонятным сроком</p></div>
-<div class="pt-bar" role="img" aria-label="Распределение обещаний по статусам">{order.filter(s => count[s]).map(s => <i class={STATUS[s].tone} style={`flex:${count[s]}`} title={`${STATUS[s].name}: ${count[s]}`}></i>)}</div>
-<div class="pt-stats">{order.map(s => <button class={`pt-s ${STATUS[s].tone}`} data-st={s} type="button"><b>{count[s]}</b><span>{STATUS[s].name}</span><small>{STATUS[s].hint}</small></button>)}</div>
-</section>
-<div class="pt-filter" id="ptf"><button type="button" data-topic="" class="on">Все темы</button><button type="button" data-topic="big">Крупные проекты</button>{topics.map(t => <button type="button" data-topic={t}>{t}</button>)}</div>
-<p class="src">Статусы проверены {PROMISES_UPDATED}. Обновляем раз в месяц. Нажмите на статус или тему, чтобы отфильтровать.</p>
-<div class="pt-list">
-{list.map(p => <article class={`pt ${STATUS[p.status].tone}`} id={p.id} data-st={p.status} data-topic={p.topic} data-big={p.big ? "1" : undefined}>
-<div class="pt-top"><span class="pt-tag">{p.topic}</span><span class={`pt-badge ${STATUS[p.status].tone}`}>{STATUS[p.status].name}</span></div>
-<h3>{p.title}</h3>
-<blockquote>{p.quote}</blockquote>
-<dl><div><dt>Сказано</dt><dd>{p.said} · {p.where}</dd></div><div><dt>Срок</dt><dd>{p.deadline}</dd></div></dl>
-<p class="pt-note">{p.note}</p>
-{p.ground && <div class="pt-ground"><span>Проверка снизу</span><p>{p.ground.text} {p.ground.links.map(([t, h], i) => <>{i > 0 && ' · '}<a href={h} rel="noopener">{t}</a></>)}</p></div>}
-<p class="pt-src">{[...p.src, ...p.proof].filter((l, i, a) => a.findIndex(x => x[1] === l[1]) === i).map(([t, h], i) => <>{i > 0 && ' · '}<a href={h} rel="noopener">{t}</a></>)}</p>
+<article class="ob-hero">
+<div class="ob-l"><span class={`ob-b ${ST[hero.st].tone}`}>{hero.badge ?? ST[hero.st].name}</span>
+<h2>{hero.q}</h2>
+<dl class="ob-dl">
+<div><dt>Обещали</dt><dd><b>{hero.promise}.</b> {hero.who}. <a href={hero.promiseLink[1]} rel="noopener">{hero.promiseLink[0]}</a></dd></div>
+<div><dt>Что вышло</dt><dd>{hero.result}</dd></div>
+<div><dt>Кто отвечает</dt><dd>{hero.resp}</dd></div>
+<div><dt>Что это значит</dt><dd class="ob-you">{hero.you}</dd></div>
+</dl>
+{hero.article && <a class="ob-more" href={hero.article}>Читать разбор</a>}</div>
+<div class="ob-r2"><div class="kick">Сколько ждут</div><div class="ob-big red">{hero.big}</div>
+<ol class="ob-tl">{hero.steps.map(([w, t, bad]) => <li class={cls(bad)}><b>{w}.</b> {t}</li>)}</ol></div>
+</article>
+<h2 class="ob-h">Другие обещания</h2>
+<div class="ob-grid">
+{rest.map(s => <article class="ob-c" id={s.id}>
+<span class={`ob-b ${ST[s.st].tone}`}>{s.badge ?? ST[s.st].name}</span>
+<h3>{s.article ? <a href={s.article}>{s.q}</a> : s.q}</h3>
+<p class="ob-p"><span>Обещали.</span> {s.promise}. {s.who}. <a href={s.promiseLink[1]} rel="noopener">{s.promiseLink[0]}</a></p>
+<p class="ob-p"><span>Вышло.</span> {s.result}.</p>
+<p class="ob-p"><span>Кто отвечает.</span> {s.resp}.</p>
+<div class={`ob-num ${ST[s.st].tone}`}><b>{s.big}</b><small>{s.bigL}</small></div>
+<p class="ob-you">{s.you}.</p>
+<ol class="ob-tl sm">{s.steps.map(([w, t, bad]) => <li class={cls(bad)}><b>{w}.</b> {t}</li>)}</ol>
+{s.article ? <a class="ob-more sm" href={s.article}>Читать разбор</a> : <p class="ob-src">Источники: {s.src.map(([t, h], i) => <>{i > 0 && ' · '}<a href={h} rel="noopener">{t}</a></>)}</p>}
 </article>)}
 </div>
-<p class="src pt-method">Как мы работаем. В трекер попадают только обещания с конкретным сроком или цифрой. «Выполнено» ставим, когда есть подтверждение, а не только отчёт чиновника. Статус проверяем снизу: жалобы жителей, независимые СМИ, госзакупки, суды. Если на месте всё выглядит иначе, чем в отчёте, пишем об этом в карточке. «Тишина» значит, что срок прошёл, а публичного отчёта о результате мы не нашли. Живёте рядом с объектом и видите, что там на самом деле? Напишите: <a href="mailto:iznanka26@proton.me">iznanka26@proton.me</a>.</p>
+<p class="src ob-m">Обновлено {OB_UPDATED}. «Сделано» ставим, только когда это подтверждено, а не когда чиновник отчитался. Знаете обещание, которое касается вашего города, или видите, что на месте всё иначе? Напишите: iznanka26@proton.me</p>
 </div>
-<script is:inline>
-(()=>{let st='',tp='';const cards=[...document.querySelectorAll('.pt')];
-const apply=()=>{cards.forEach(c=>{c.hidden=(st&&c.dataset.st!==st)||(tp&&(tp==='big'?!c.dataset.big:c.dataset.topic!==tp))});
-document.querySelectorAll('.pt-s').forEach(b=>b.classList.toggle('on',b.dataset.st===st));
-document.querySelectorAll('#ptf button').forEach(b=>b.classList.toggle('on',b.dataset.topic===tp))};
-document.querySelectorAll('.pt-s').forEach(b=>b.onclick=()=>{st=st===b.dataset.st?'':b.dataset.st;apply()});
-document.querySelectorAll('#ptf button').forEach(b=>b.onclick=()=>{tp=b.dataset.topic;apply()});})();
-</script>
 </Base>

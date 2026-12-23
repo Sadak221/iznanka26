@@ -12,7 +12,7 @@ const { k } = Astro.props;
 const r = RUBRICS[k];
 const posts = (await getCollection('posts', p => !p.data.draft && p.data.rubric === k)).sort((a, b) => +b.data.date - +a.data.date);
 ---
-<Base title={r.name} description={r.desc}>
+<Base title={r.name} description={r.desc} seoTitle={r.seo} crumbs={[{ name: r.name, path: `/${r.path}/` }]}>
 <div class="wrap rhead"><div class="kick">Рубрика</div><h1>{r.name}</h1><p class="lede">{r.desc}</p></div>
 {k === 'voyna' && <div class="wrap"><WarTracker /></div>}
 {posts.length > 0 && <div class="wrap"><div class="sec"><h2>Материалы</h2></div><div class="grid">{posts.map(p => <Card p={p} />)}</div></div>}

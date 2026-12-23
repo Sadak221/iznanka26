@@ -4,6 +4,13 @@ description: "Министр экономического развития кр�
 date: 2026-12-18
 kicker: "Проверка · экономика"
 rubric: proverka
+photo:
+  src: "/foto/tret-prodovolstviya-rossii.webp"
+  alt: "Комбайны идут в ряд по полю"
+  caption: "Комбайны в Ставропольском крае, 2020 год"
+  author: "Пресс-служба полпреда президента в СКФО"
+  license: "CC BY 4.0"
+  url: "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D0%BC%D0%B1%D0%B0%D0%B9%D0%BD%D1%8B_%D0%B2_%D0%A1%D1%82%D0%B0%D0%B2%D1%80%D0%BE%D0%BF%D0%BE%D0%BB%D1%8C%D1%81%D0%BA%D0%BE%D0%BC_%D0%BA%D1%80%D0%B0%D0%B5.jpg"
 verdict: { v: "Неправда", tone: red, claim: "Ставрополье кормит всю Россию", who: "Министр экономического развития края Антон Доронин. Telegram-канал, август 2026 года" }
 ---
 

@@ -1,8 +1,8 @@
 ---
-import { RUBRICS, url } from '../rubrics';
+import { RUBRICS, url, longestWord } from '../rubrics';
 import Fall from './Fall.astro';
 const { p } = Astro.props;
 const r = RUBRICS[p.data.rubric];
 const neg = !p.data.verdict && /^[−-]/.test(p.data.cover ?? '');
 ---
-<a class={`card r-${p.data.rubric}`} href={url(p)}><div class="img">{p.data.verdict ? <span class={`vd ${p.data.verdict.tone}`}>{p.data.verdict.v}</span> : <>{neg && <Fall />}<span class={neg ? 'neg' : ''}>{p.data.cover}</span></>}</div><div class="t"><div class="kick">{r.short}</div><h3>{p.data.title}</h3><p>{p.data.description}</p></div></a>
+<a class={`card r-${p.data.rubric}`} href={url(p)}><div class={p.data.photo ? 'img ph' : 'img'}>{p.data.photo && <img src={p.data.photo.src} alt="" loading="lazy" style={`object-position:${p.data.photo.pos}`} />}{p.data.photo ? <small>{p.data.verdict ? `Вердикт: ${p.data.verdict.v.toLowerCase()}` : p.data.photo.caption.split(':')[0]}</small> : p.data.verdict ? <span class={`vd ${p.data.verdict.tone}`}>{p.data.verdict.v}</span> : <>{neg && <Fall />}<span class={neg ? 'neg' : ''}>{p.data.cover}</span></>}</div><div class="t"><div class="kick">{r.short}</div><h3 style={`--lw:${longestWord(p.data.title)}`}>{p.data.title}</h3><p>{p.data.description}</p></div></a>

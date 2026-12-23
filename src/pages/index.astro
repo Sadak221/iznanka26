@@ -4,10 +4,13 @@ import Base from '../layouts/Base.astro';
 import Mark from '../components/Mark.astro';
 import Card from '../components/Card.astro';
 import Fall from '../components/Fall.astro';
-import { RUBRICS, RUBRIC_KEYS, url, ruDate } from '../rubrics';
+import { RUBRICS, RUBRIC_KEYS, url, ruDate, longestWord } from '../rubrics';
 import { ATTACKS } from '../data/war';
 const posts = (await getCollection('posts', p => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
-const lead = posts.find(p => p.data.rubric === 'razbor') ?? posts[0];
+const kor = posts.find(p => p.data.rubric === 'korotko');
+const korItems = (kor?.rendered?.metadata?.headings ?? []).filter((h: any) => h.depth === 2).slice(0, 5);
+const main = posts.filter(p => p.data.rubric !== 'korotko');
+const lead = main.find(p => p.data.rubric === 'razbor') ?? main[0];
 const check = posts.find(p => p.data.rubric === 'proverka');
 const cifra = posts.find(p => p.data.rubric === 'cifra');
 const live = new Set(posts.map(p => p.data.rubric)); live.add('voyna');
@@ -18,15 +21,16 @@ const today = new Date().toLocaleDateString('ru-RU', { weekday: 'long', day: 'nu
 <Base title="Изнанка" description="Независимое издание о Ставропольском крае: экономика, цены, ЖКХ, бюджет. Проверяем заявления чиновников. У каждой цифры есть источник.">
 <div class="wrap">
 <section class="mast">
-  <div><h1>Ставрополье<br/>без пропаганды</h1><p>Независимое издание о крае. Разбираем экономику, цены и бюджет, проверяем заявления чиновников. У каждой цифры есть источник.</p></div>
+  <div><h1>Ставрополье<br/>без прикрас</h1><p>Независимое издание о крае. Разбираем экономику, цены и бюджет, проверяем заявления чиновников. У каждой цифры есть источник.</p></div>
   <div class="mdate">{today}</div>
 </section>
 
 <div class="sec"><h2>Главное</h2></div>
 <section class="front">
   <a class="lead" href={url(lead)}>
-    <div class="lcover">{/^[−-]/.test(lead.data.cover ?? '') && <Fall cls="big" />}<span class="kick">{RUBRICS[lead.data.rubric].name}</span>{lead.data.figs && <div class="scat" aria-hidden="true">{lead.data.figs.slice(1).map((f, i) => <i class={`s${i}`}>{f.n}</i>)}</div>}<b>{lead.data.cover}</b></div>
-    <div class="lbody"><h3>{lead.data.title}</h3><p>{lead.data.description}</p><span class="meta">{ruDate(lead.data.date)} · Читать →</span></div>
+    {lead.data.photo ? <div class="lcover ph"><img src={lead.data.photo.src} alt={lead.data.photo.alt} style={`object-position:${lead.data.photo.pos}`} /><span class="kick">{RUBRICS[lead.data.rubric].name}</span><small>{lead.data.photo.caption.split(':')[0]}</small></div> :
+    <div class="lcover">{/^[−-]/.test(lead.data.cover ?? '') && <Fall cls="big" />}<span class="kick">{RUBRICS[lead.data.rubric].name}</span>{lead.data.figs && <div class="scat" aria-hidden="true">{lead.data.figs.slice(1).map((f, i) => <i class={`s${i}`}>{f.n}</i>)}</div>}<b>{lead.data.cover}</b></div>}
+    <div class="lbody"><h3 style={`--lw:${longestWord(lead.data.title)}`}>{lead.data.title}</h3><p>{lead.data.description}</p><span class="meta">{ruDate(lead.data.date)} · Читать →</span></div>
   </a>
   <div class="side">
     {check && <a class={`scheck ${check.data.verdict?.tone ?? 'red'}`} href={url(check)}><span class="kick">Проверка</span><p>«{check.data.verdict?.claim}»</p><small class="who">{check.data.verdict?.who.split('.')[0]}</small><div class="sv"><small>Вердикт</small><b>{check.data.verdict?.v}</b></div></a>}
@@ -37,7 +41,9 @@ const today = new Date().toLocaleDateString('ru-RU', { weekday: 'long', day: 'nu
 
 <a class="wstrip" href="/voyna/"><span class="kick">Война и край</span><span class="wn">{ATTACKS.length}</span><span class="wt">атак беспилотников на край с 2024 года · {nev26} из {y26} в 2026-м — на Невинномысск</span><span class="go">Хроника →</span></a>
 
-{posts.length > 1 && <><div class="sec" style="margin-top:56px"><h2>Все материалы</h2></div><div class="grid">{posts.map(p => <Card p={p} />)}</div></>}
+{kor && <section class="kor"><div class="khead"><span class="kick">Коротко</span><span class="kd">{ruDate(kor.data.date)}</span></div><ul>{korItems.map((h: any) => <li><a href={`${url(kor)}#${h.slug}`}>{h.text}</a></li>)}</ul><a class="go" href={`/${RUBRICS.korotko.path}/`}>Все выпуски →</a></section>}
+
+{main.length > 1 && <><div class="sec" style="margin-top:56px"><h2>Все материалы</h2></div><div class="grid">{main.map(p => <Card p={p} />)}</div></>}
 
 <div class="sec" style="margin-top:64px"><h2>Рубрики</h2></div>
 <div class="rubs">{RUBRIC_KEYS.map(k => live.has(k)

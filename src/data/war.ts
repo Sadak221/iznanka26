@@ -1,7 +1,8 @@
 // Атаки беспилотников на Ставропольский край с 2024 года. Источники в каждой строке.
 // Статус: ok = подтверждено, part = подтверждено частично, check = нужна проверка
-export const ATTACKS_UPDATED = '18 декабря 2026';
+export const ATTACKS_UPDATED = '22 декабря 2026';
 export const ATTACKS = [
+  { d: '21.12.2026', where: 'Невинномысск', target: 'Промзона', what: 'Губернатор: атака на промзону отражена, часть дронов сбита; в Донском обломки упали на крышу жилого дома, пожар потушен, пострадавших нет; обломки также в Шпаковском, Кочубеевском и Предгорном округах', st: 'ok', src: [['Stavropol.Media','https://stavropol.media/news/2718798/']] },
   { d: '17.12.2026', where: 'Солнечнодольск', target: 'Промышленные объекты', what: 'Губернатор: атака отбита, разрушений и пострадавших нет', st: 'ok', src: [['Российская газета','https://rg.ru/2026/12/17/reg-skfo/gubernator-vladimirov-sily-pvo-otrazili-vozdushnuiu-ataku-na-stavropolskij-kraj.html']] },
   { d: '10.12.2026', where: 'Невинномысск', target: '«Невинномысский Азот»', what: 'Губернатор: атака на промзону, обломки в Михайловске, пострадавших нет', st: 'ok', src: [['Euromaidan Press','https://euromaidanpress.com/2026/12/10/two-raids-in-14-days-drones-return-to-the-russian-town-whose-azot-plant-feeds-explosives-makers-as-a-rostov-on-don-high-rise-is-damaged/']] },
   { d: '26.11.2026', where: 'Невинномысск', target: 'ГРЭС и «Азот»', what: 'Губернатор: 88 дронов, 2 пострадавших, повреждены школа и дома', st: 'ok', src: [['Вёрстка','https://verstka.media/?p=56985'],['Медуза','https://meduza.io/news/2026/11/26/ukrainskie-voennye-nanesli-udar-po-nevinnomysskoy-gres-v-stavropolskom-krae']] },

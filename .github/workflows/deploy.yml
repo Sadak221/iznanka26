@@ -32,6 +32,13 @@ jobs:
       - name: Ping IndexNow (Yandex, Bing)
         run: |
           sleep 30
-          URLS=$(curl -s https://iznanka26.com/sitemap-0.xml | grep -o '<loc>[^<]*' | sed 's/<loc>//' | python3 -c 'import sys,json;print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))')
-          curl -s -X POST https://yandex.com/indexnow -H 'Content-Type: application/json' -d "{\"host\":\"iznanka26.com\",\"key\":\"e0d06dc1ecc3588a232717bc89a9d8ae\",\"urlList\":$URLS}" -w '%{http_code}\n'
-          curl -s -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json' -d "{\"host\":\"iznanka26.com\",\"key\":\"e0d06dc1ecc3588a232717bc89a9d8ae\",\"urlList\":$URLS}" -w '%{http_code}\n'
+          KEY=$(curl -sf https://iznanka26.com/e0d06dc1ecc3588a232717bc89a9d8ae.txt)
+          curl -sf https://iznanka26.com/sitemap-0.xml | grep -o '<loc>[^<]*' | sed 's/<loc>//' > urls.txt || true
+          # пустой список раньше уходил незаметно: пусть шаг падает
+          test -s urls.txt || { echo "::error::Карта сайта не открылась, поисковикам ничего не отправлено"; exit 1; }
+          jq -Rn --arg key "$KEY" '{host:"iznanka26.com",key:$key,urlList:[inputs|select(length>0)]}' < urls.txt > body.json
+          jq -c '.urlList|length' body.json
+          for api in https://yandex.com/indexnow https://api.indexnow.org/indexnow; do
+            echo "$api"
+            curl -sS --fail-with-body --retry 2 -X POST "$api" -H 'Content-Type: application/json; charset=utf-8' -d @body.json -w ' %{http_code}\n'
+          done
