@@ -5,6 +5,7 @@ const posts = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
+    // дата и настоящее время выхода с часовым поясом (2026-12-26T09:40:00+03:00): их видят Google News и лента RSS
     date: z.coerce.date(),
     // дата заметной правки вышедшего текста: уходит поисковикам, на странице не показывается
     updated: z.coerce.date().optional(),
