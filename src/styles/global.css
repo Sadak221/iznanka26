@@ -306,3 +306,4 @@ a.rub:hover{border-color:rgba(54,226,180,.4)}
 .stn-h{display:flex;justify-content:space-between;gap:16px;align-items:baseline}.stn-h b{font-family:U;font-size:15px;color:#fff}.stn-h em{font-style:normal;font-weight:700;color:var(--red);text-align:right;max-width:52%}
 .stn-b{display:block;height:6px;border-radius:3px;background:var(--red);width:var(--w);margin:9px 0 10px;text-decoration:none}
 .prose .stn p{font-size:16px;line-height:1.45;margin:0 0 6px}.stn small{display:block;font-size:13px;line-height:1.5;color:var(--muted)}.stn small a{color:var(--mint)}
+.stn-h em{flex-shrink:0}
