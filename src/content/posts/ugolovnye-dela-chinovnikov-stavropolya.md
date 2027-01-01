@@ -20,12 +20,12 @@ cover: "На Ставрополье осудили 20 чиновников ко�
 <figure class="chart ppl"><div class="kick">Чем закончились дела</div><h4>29 чиновников, 20 осуждены</h4>
 <div class="pr k"><b>13</b><div><span>Реальный срок</span><i><svg viewBox="0 0 20 30" aria-hidden="true"><circle cx="10" cy="6.5" r="5.5"/><path d="M0 30V22a8 8 0 0 1 8-8h4a8 8 0 0 1 8 8v8z"/></svg><svg viewBox="0 0 20 30" aria-hidden="true"><circle cx="10" cy="6.5" r="5.5"/><path d="M0 30V22a8 8 0 0 1 8-8h4a8 8 0 0 1 8 8v8z"/></svg><svg viewBox="0 0 20 30" aria-hidden="true"><circle cx="10" cy="6.5" r="5.5"/><path d="M0 30V22a8 8 0 0 1 8-8h4a8 8 0 0 1 8 8v8z"/></svg><svg viewBox="0 0 20 30" aria-hidden="true"><circle cx="10" cy="6.5" r="5.5"/><path d="M0 30V22a8 8 0 0 1 8-8h4a8 8 0 0 1 8 8v8z"/></svg><svg viewBox="0 0 20 30" aria-hidden="true"><circle cx="10" cy="6.5" r="5.5"/><path d="M0 30V22a8 8 0 0 1 8-8h4a8 8 0 0 1 8 8v8z"/></svg><svg viewBox="0 0 20 30" aria-hidden="true"><circle cx="10" cy="6.5" r="5.5"/><path d="M0 30V22a8 8 0 0 1 8-8h4a8 8 0 0 1 8 8v8z"/></svg><svg viewBox="0 0 20 30" aria-hidden="true"><circle cx="10" cy="6.5" r="5.5"/><path d="M0 30V22a8 8 0 0 1 8-8h4a8 8 0 0 1 8 8v8z"/></svg><svg viewBox="0 0 20 30" aria-hidden="true"><circle cx="10" cy="6.5" r="5.5"/><path d="M0 30V22a8 8 0 0 1 8-8h4a8 8 0 0 1 8 8v8z"/></svg><svg viewBox="0 0 20 30" aria-hidden="true"><circle cx="10" cy="6.5" r="5.5"/><path d="M0 30V22a8 8 0 0 1 8-8h4a8 8 0 0 1 8 8v8z"/></svg><svg viewBox="0 0 20 30" aria-hidden="true"><circle cx="10" cy="6.5" r="5.5"/><path d="M0 30V22a8 8 0 0 1 8-8h4a8 8 0 0 1 8 8v8z"/></svg><svg viewBox="0 0 20 30" aria-hidden="true"><circle cx="10" cy="6.5" r="5.5"/><path d="M0 30V22a8 8 0 0 1 8-8h4a8 8 0 0 1 8 8v8z"/></svg><svg viewBox="0 0 20 30" aria-hidden="true"><circle cx="10" cy="6.5" r="5.5"/><path d="M0 30V22a8 8 0 0 1 8-8h4a8 8 0 0 1 8 8v8z"/></svg><svg viewBox="0 0 20 30" aria-hidden="true"><circle cx="10" cy="6.5" r="5.5"/><path d="M0 30V22a8 8 0 0 1 8-8h4a8 8 0 0 1 8 8v8z"/></svg></i></div></div>
 <div class="pr k2"><b>3</b><div><span>Условный срок</span><i><svg viewBox="0 0 20 30" aria-hidden="true"><circle cx="10" cy="6.5" r="5.5"/><path d="M0 30V22a8 8 0 0 1 8-8h4a8 8 0 0 1 8 8v8z"/></svg><svg viewBox="0 0 20 30" aria-hidden="true"><circle cx="10" cy="6.5" r="5.5"/><path d="M0 30V22a8 8 0 0 1 8-8h4a8 8 0 0 1 8 8v8z"/></svg><svg viewBox="0 0 20 30" aria-hidden="true"><circle cx="10" cy="6.5" r="5.5"/><path d="M0 30V22a8 8 0 0 1 8-8h4a8 8 0 0 1 8 8v8z"/></svg></i></div></div>
-<div class="pr k2"><b>3</b><div><span>Штраф</span><i><svg viewBox="0 0 20 30" aria-hidden="true"><circle cx="10" cy="6.5" r="5.5"/><path d="M0 30V22a8 8 0 0 1 8-8h4a8 8 0 0 1 8 8v8z"/></svg><svg viewBox="0 0 20 30" aria-hidden="true"><circle cx="10" cy="6.5" r="5.5"/><path d="M0 30V22a8 8 0 0 1 8-8h4a8 8 0 0 1 8 8v8z"/></svg><svg viewBox="0 0 20 30" aria-hidden="true"><circle cx="10" cy="6.5" r="5.5"/><path d="M0 30V22a8 8 0 0 1 8-8h4a8 8 0 0 1 8 8v8z"/></svg></i></div></div>
+<div class="pr k2"><b>3</b><div><span>Штраф, одну осуждённую от него освободили</span><i><svg viewBox="0 0 20 30" aria-hidden="true"><circle cx="10" cy="6.5" r="5.5"/><path d="M0 30V22a8 8 0 0 1 8-8h4a8 8 0 0 1 8 8v8z"/></svg><svg viewBox="0 0 20 30" aria-hidden="true"><circle cx="10" cy="6.5" r="5.5"/><path d="M0 30V22a8 8 0 0 1 8-8h4a8 8 0 0 1 8 8v8z"/></svg><svg viewBox="0 0 20 30" aria-hidden="true"><circle cx="10" cy="6.5" r="5.5"/><path d="M0 30V22a8 8 0 0 1 8-8h4a8 8 0 0 1 8 8v8z"/></svg></i></div></div>
 <div class="pr k2"><b>1</b><div><span>Осуждён, наказание неизвестно</span><i><svg viewBox="0 0 20 30" aria-hidden="true"><circle cx="10" cy="6.5" r="5.5"/><path d="M0 30V22a8 8 0 0 1 8-8h4a8 8 0 0 1 8 8v8z"/></svg></i></div></div>
 <div class="pr "><b>4</b><div><span>Под следствием, вина не доказана</span><i><svg viewBox="0 0 20 30" aria-hidden="true"><circle cx="10" cy="6.5" r="5.5"/><path d="M0 30V22a8 8 0 0 1 8-8h4a8 8 0 0 1 8 8v8z"/></svg><svg viewBox="0 0 20 30" aria-hidden="true"><circle cx="10" cy="6.5" r="5.5"/><path d="M0 30V22a8 8 0 0 1 8-8h4a8 8 0 0 1 8 8v8z"/></svg><svg viewBox="0 0 20 30" aria-hidden="true"><circle cx="10" cy="6.5" r="5.5"/><path d="M0 30V22a8 8 0 0 1 8-8h4a8 8 0 0 1 8 8v8z"/></svg><svg viewBox="0 0 20 30" aria-hidden="true"><circle cx="10" cy="6.5" r="5.5"/><path d="M0 30V22a8 8 0 0 1 8-8h4a8 8 0 0 1 8 8v8z"/></svg></i></div></div>
-<div class="pr "><b>2</b><div><span>Дело слушают заново</span><i><svg viewBox="0 0 20 30" aria-hidden="true"><circle cx="10" cy="6.5" r="5.5"/><path d="M0 30V22a8 8 0 0 1 8-8h4a8 8 0 0 1 8 8v8z"/></svg><svg viewBox="0 0 20 30" aria-hidden="true"><circle cx="10" cy="6.5" r="5.5"/><path d="M0 30V22a8 8 0 0 1 8-8h4a8 8 0 0 1 8 8v8z"/></svg></i></div></div>
+<div class="pr "><b>2</b><div><span>Дело слушают заново, вина не доказана</span><i><svg viewBox="0 0 20 30" aria-hidden="true"><circle cx="10" cy="6.5" r="5.5"/><path d="M0 30V22a8 8 0 0 1 8-8h4a8 8 0 0 1 8 8v8z"/></svg><svg viewBox="0 0 20 30" aria-hidden="true"><circle cx="10" cy="6.5" r="5.5"/><path d="M0 30V22a8 8 0 0 1 8-8h4a8 8 0 0 1 8 8v8z"/></svg></i></div></div>
 <div class="pr m"><b>1</b><div><span>Оправдан</span><i><svg viewBox="0 0 20 30" aria-hidden="true"><circle cx="10" cy="6.5" r="5.5"/><path d="M0 30V22a8 8 0 0 1 8-8h4a8 8 0 0 1 8 8v8z"/></svg></i></div></div>
-<div class="pr m"><b>1</b><div><span>Дела прекращены</span><i><svg viewBox="0 0 20 30" aria-hidden="true"><circle cx="10" cy="6.5" r="5.5"/><path d="M0 30V22a8 8 0 0 1 8-8h4a8 8 0 0 1 8 8v8z"/></svg></i></div></div>
+<div class="pr m"><b>1</b><div><span>Дела прекращены, по данным «Блокнота»</span><i><svg viewBox="0 0 20 30" aria-hidden="true"><circle cx="10" cy="6.5" r="5.5"/><path d="M0 30V22a8 8 0 0 1 8-8h4a8 8 0 0 1 8 8v8z"/></svg></i></div></div>
 <div class="pr "><b>1</b><div><span>Исход неизвестен</span><i><svg viewBox="0 0 20 30" aria-hidden="true"><circle cx="10" cy="6.5" r="5.5"/><path d="M0 30V22a8 8 0 0 1 8-8h4a8 8 0 0 1 8 8v8z"/></svg></i></div></div>
 <div class="src">Подсчёт «Изнанки» по публикациям с сентября 2013 года. Фамилии и ссылки в полном списке ниже.</div></figure>
 
@@ -33,26 +33,31 @@ cover: "На Ставрополье осудили 20 чиновников ко�
 
 **Наш вывод:** людей в краевую власть и её учреждения подбирали недостаточно строго. Двоих взяли на работу после приговора. Фигурантами стали и трое министров, назначенных после обещанной губернатором проверки. Вина этих троих не доказана.
 
+## Фигуранты дел
+
+<figure class="faces"><h4>Осуждены</h4><div class="fg">
+<div class="k"><img src="/img/people/dela/zolotarev.webp" alt="Александр Золотарев" width="400" height="400" loading="lazy"><b>Александр Золотарев</b><span>зампред правительства</span><em>9 лет</em></div>
+<div class="k"><img src="/img/people/dela/vasilyev.webp" alt="Игорь Васильев" width="400" height="400" loading="lazy"><b>Игорь Васильев</b><span>министр дорог</span><em>осуждён дважды</em></div>
+<div class="k"><img src="/img/people/dela/kogarlytskiy.webp" alt="Алексей Когарлыцкий" width="400" height="400" loading="lazy"><b>Алексей Когарлыцкий</b><span>министр строительства</span><em>6 лет, позже сообщали о пяти</em></div>
+<div class="k"><img src="/img/people/dela/marchenko.webp" alt="Роман Марченко" width="400" height="400" loading="lazy"><b>Роман Марченко</b><span>министр ЖКХ</span><em>3,5 года</em></div>
+<div class="k"><img src="/img/people/dela/maslov.webp" alt="Евгений Маслов" width="400" height="400" loading="lazy"><b>Евгений Маслов</b><span>замминистра ЖКХ</span><em>2 года 10 месяцев</em></div>
+</div></figure>
+
+<figure class="faces"><h4>Вина не доказана</h4><div class="fg">
+<div class=""><img src="/img/people/dela/trukhachev.webp" alt="Александр Трухачёв" width="400" height="400" loading="lazy"><b>Александр Трухачёв</b><span>министр туризма</span><em>дело слушают заново</em></div>
+<div class=""><img src="/img/people/dela/kovalev.webp" alt="Иван Ковалев" width="400" height="400" loading="lazy"><b>Иван Ковалев</b><span>министр энергетики</span><em>под следствием</em></div>
+<div class=""><img src="/img/people/dela/polyubin.webp" alt="Денис Полюбин" width="400" height="400" loading="lazy"><b>Денис Полюбин</b><span>министр экономразвития</span><em>под следствием</em></div>
+</div><figcaption>Должности, которые они занимали при Владимирове. Фото: РИА «Дагестан» (Золотарев), кадр YouTube (Васильев), правительство края (Когарлыцкий), минЖКХ края (Марченко, Маслов), сайт губернатора (Трухачёв), минпром края (Ковалев), минэкономразвития края (Полюбин)</figcaption></figure>
+
 ## Кого брали на работу после приговора
 
-**Андрея Уткина** губернатор [пригласил в правительство](https://www.kommersant.ru/doc/5524774) полпредом в 2014 году. В 2008-м Уткин, тогда вице-мэр Ставрополя, получил два года условно за превышение полномочий. Судимость сняли в том же году.
+**Андрея Уткина** губернатор [пригласил в правительство](https://www.kommersant.ru/doc/5524774) полпредом в 2014 году. В 2008-м Уткин, тогда вице-мэр Ставрополя, получил два года условно за превышение полномочий. Судимость сняли в том же году, к назначению её уже не было.
 
 В 2017-м он уволился после претензий прокуратуры к декларации. Затем осуждён за покушение на мошенничество: за 5,5 млн рублей [обещали закрыть уголовное дело](https://www.kommersant.ru/doc/4149775). В 2022-м добавился приговор за организацию убийства двух ростовских предпринимателей в 2005 году. Кассация [сократила срок до 11 лет](https://www.kommersant.ru/doc/7029140). Дело об убийстве завели лишь в 2021-м, когда Уткин уже не работал у губернатора. В 2024-м колонию заменили принудительными работами, но прокуратура [добилась возвращения](https://kavkaz.rbc.ru/kavkaz/freenews/67928e949a7947548ea7f5c6) Уткина.
 
 **Игоря Васильева**, министра дорог, [осудили](https://kavkaz.rbc.ru/kavkaz/freenews/5db2b0539a79479e02bacbcc) в 2019-м: дороги отдавали подрядчикам без торгов. В 2020-м он вышел досрочно и [стал советником директора «Стававтодора»](https://news.1777.ru/73124-osuzhdennyy-eks-ministr-stavropolya-vyshel-na-svobodu-po-udo-i-uzhe-poluchil-dolzhnost-v-gosuchrezhdenii) при том же министерстве. Кто это согласовал, неизвестно.
 
 Там возникло новое дело об авансе в 50 млн рублей на дорогу. На 22 млн из них [купили особняк в Сочи](https://stav.aif.ru/society/law/osobnyak-zabrali-na-stavropole-sudimyy-ministr-snova-sel-za-aferu-v-50-mln), его забрало государство. Васильев снова осуждён.
-
-<figure class="faces"><div class="fg">
-<div class="k"><img src="/img/people/dela/zolotarev.webp" alt="Александр Золотарев" width="400" height="400" loading="lazy"><b>Александр Золотарев</b><span>зампред правительства</span><em>9 лет</em></div>
-<div class="k"><img src="/img/people/dela/vasilyev.webp" alt="Игорь Васильев" width="400" height="400" loading="lazy"><b>Игорь Васильев</b><span>министр дорог</span><em>осуждён дважды</em></div>
-<div class="k"><img src="/img/people/dela/kogarlytskiy.webp" alt="Алексей Когарлыцкий" width="400" height="400" loading="lazy"><b>Алексей Когарлыцкий</b><span>министр строительства</span><em>6 лет</em></div>
-<div class="k"><img src="/img/people/dela/marchenko.webp" alt="Роман Марченко" width="400" height="400" loading="lazy"><b>Роман Марченко</b><span>министр ЖКХ</span><em>3,5 года</em></div>
-<div class="k"><img src="/img/people/dela/maslov.webp" alt="Евгений Маслов" width="400" height="400" loading="lazy"><b>Евгений Маслов</b><span>замминистра ЖКХ</span><em>2 года 10 месяцев</em></div>
-<div class=""><img src="/img/people/dela/trukhachev.webp" alt="Александр Трухачёв" width="400" height="400" loading="lazy"><b>Александр Трухачёв</b><span>министр туризма</span><em>дело слушают заново, вина не доказана</em></div>
-<div class=""><img src="/img/people/dela/kovalev.webp" alt="Иван Ковалев" width="400" height="400" loading="lazy"><b>Иван Ковалев</b><span>министр энергетики</span><em>под следствием, вина не доказана</em></div>
-<div class=""><img src="/img/people/dela/polyubin.webp" alt="Денис Полюбин" width="400" height="400" loading="lazy"><b>Денис Полюбин</b><span>министр экономразвития</span><em>под следствием, вина не доказана</em></div>
-</div><figcaption>Должности, которые они занимали при Владимирове. Фото: РИА «Дагестан» (Золотарев), кадр YouTube (Васильев), правительство края (Когарлыцкий), минЖКХ края (Марченко, Маслов), сайт губернатора (Трухачёв), минпром края (Ковалев), минэкономразвития края (Полюбин)</figcaption></figure>
 
 ## Кого ещё осудили
 
@@ -70,7 +75,7 @@ cover: "На Ставрополье осудили 20 чиновников ко�
 <div class="cr"><span class="nm">Андрей Мурга, зампред</span><div class="tr"><div class="b k" style="--w:17%"><i></i><span>3 года заочно</span></div></div></div>
 <div class="cr"><span class="nm">Евгений Маслов, замминистра</span><div class="tr"><div class="b k" style="--w:16%"><i></i><span>2 года 10 мес.</span></div></div></div>
 <div class="cr"><span class="nm">Роман Петрашов, зампред</span><div class="tr"><div class="b k" style="--w:14%"><i></i><span>2,5 года, зачтены</span></div></div></div>
-<div class="src">Сроки после апелляций и кассаций, источники в полном списке. У Уткина это срок за организацию убийства, до этого он получил 4 года за покушение на мошенничество. *Вступил ли приговор Бобраковой в силу, неизвестно. **Позже NewsTracker писал о пяти годах.</div></figure>
+<div class="src">Последние известные нам сроки, источники в полном списке. У Уткина это срок за организацию убийства, до этого он получил 4 года за покушение на мошенничество. *Вступил ли приговор Бобраковой в силу, неизвестно. **Позже NewsTracker писал о пяти годах. У Васильева полоска показывает первый срок.</div></figure>
 
 **Александр Золотарев**, зампред правительства, [брал взятки при строительстве больниц](https://kavkaz.rbc.ru/kavkaz/27/06/2022/62b9747c9a794713441f838e). Вину он не признал. Его срок за взятки самый большой в списке.
 
@@ -82,11 +87,11 @@ cover: "На Ставрополье осудили 20 чиновников ко�
 
 Дезинфекцию в пандемию [оплатили на 11 млн рублей дороже](https://bloknot-stavropol.ru/news/uslovnym-srokom-za-moshennichestvo-na-11-millionov-1766456). Министр ЖКХ **Роман Марченко** и его первый заместитель **Евгений Маслов** сначала получили за это условные сроки. В 2025-м краевой суд после кассации [отправил их в колонию](https://bloknot-stavropol.ru/news/za-kovidnuyu-dezinfektsiyu-zaplatyat-iz-karmana-su-2027227).
 
-## Кто ждёт суда
+## Кто под следствием
 
 Вина этих четверых не доказана, все подробности даём по версии следствия.
 
-**Министра энергетики Ивана Ковалева** арестовали в марте 2026 года. Следствие считает, что он без торгов отдал знакомому в аренду базу колледжа в Сочи. Там [вырос отель](https://stav.aif.ru/society/law/domiki-na-more-za-chto-v-stavropole-zaderzhali-ministra-ivana-kovalyova), где семья министра отдыхала бесплатно.
+**Министра энергетики Ивана Ковалева** арестовали в марте 2026 года. Следствие считает, что он без торгов отдал знакомому в аренду базу колледжа в Сочи. По той же версии, там [вырос отель](https://stav.aif.ru/society/law/domiki-na-more-za-chto-v-stavropole-zaderzhali-ministra-ivana-kovalyova), где семья министра отдыхала бесплатно.
 
 Его **замминистра Надежду Пронскую** [арестовали](https://bloknot-stavropol.ru/news/sud-otpravil-pod-strazhu-zamministra-energetiki-st-1960917) по тому же делу.
 
@@ -100,7 +105,7 @@ cover: "На Ставрополье осудили 20 чиновников ко�
 
 Два дела замминистра строительства **Андрея Уварова**, по данным [источника «Блокнота»](https://bloknot-stavropol.ru/news/eks-figurant-dvukh-ugolovnykh-del-uvarov-vozglavil), прекращены. В 2024-м губернатор [назначил его](https://atvmedia.ru/news/politics/62910) и. о. министра, а к весне 2026-го Уваров был уже [министром](https://www.kommersant.ru/doc/8552883).
 
-Бывших министров туризма **Александра Трухачёва и Кирилла Реута** судят заново. По версии следствия, за фейерверки на фестивалях [заплатили, но их не было](https://bloknot-stavropol.ru/news/obzhalovat-ne-poluchilos-izvestny-novye-podrobnost). Трухачёва признали виновным, но краевой суд, по данным [«АиФ»](https://stav.aif.ru/society/law/na-stavropol-delo-eks-ministra-turizma-truhachyova-napravili-na-peresmotr), отправил дело обоих на пересмотр. Сейчас виновным не считается ни один из них.
+Бывших министров туризма **Александра Трухачёва и Кирилла Реута** судят заново. По версии следствия, за фейерверки на фестивалях [заплатили, а самих фейерверков не было](https://bloknot-stavropol.ru/news/obzhalovat-ne-poluchilos-izvestny-novye-podrobnost). В апреле 2026 года Трухачёва признали виновным, но в июне краевой суд, по данным [«АиФ»](https://stav.aif.ru/society/law/na-stavropol-delo-eks-ministra-turizma-truhachyova-napravili-na-peresmotr), отправил дело обоих на пересмотр. Сейчас виновным не считается ни один из них.
 
 ## Что обещал губернатор
 

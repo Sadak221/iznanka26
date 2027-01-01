@@ -301,3 +301,4 @@ a.rub:hover{border-color:rgba(54,226,180,.4)}
 .fg b,.fg span,.fg em{display:block;line-height:1.35}.fg b{font-family:U;font-size:14px;color:#fff}.fg span{font-size:14px;color:var(--muted);margin:3px 0 5px}.fg em{font-style:normal;font-weight:600;font-size:14px;color:var(--ink)}.fg .k em{color:var(--red)}
 .faces figcaption{font-size:13px;line-height:1.45;color:var(--muted);margin-top:18px}
 @media(max-width:640px){.fg{grid-template-columns:1fr 1fr}}
+.faces h4{font-family:U;font-size:17px;color:#fff;margin:0 0 16px}
